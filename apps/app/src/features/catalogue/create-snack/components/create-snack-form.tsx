@@ -38,6 +38,11 @@ type Props = {
   types: SnackType[];
 };
 
+function getSubmitLabel(isSubmitting: boolean, isAdminOrModerator: boolean): string {
+  if (isSubmitting) return "Wysyłanie…";
+  return isAdminOrModerator ? "Dodaj produkt" : "Wyślij zgłoszenie";
+}
+
 export function CreateSnackForm({ types }: Props) {
   const { form, token, setToken, turnstileRef } = useCreateSnackForm();
   const typesFormMapped = types.map((t): SnackTypeFormatted => ({ value: t.slug, label: t.name }));
@@ -270,11 +275,7 @@ export function CreateSnackForm({ types }: Props) {
                 size="lg"
               >
                 <CheckIcon className="size-4" />
-                {isSubmitting
-                  ? "Wysyłanie…"
-                  : isAdminOrModerator
-                    ? "Dodaj produkt"
-                    : "Wyślij zgłoszenie"}
+                {getSubmitLabel(isSubmitting, isAdminOrModerator)}
               </Button>
             </div>
           </>

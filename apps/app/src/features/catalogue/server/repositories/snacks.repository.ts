@@ -265,6 +265,29 @@ export function createSnacksRepository({ db, getFileUrl }: SnacksRepositoryDeps)
   };
 }
 
+function buildDateCursorCondition(
+  cursor: DecodedCursor | null | undefined,
+  direction: "newest" | "oldest",
+) {
+  if (!cursor) return {};
+
+  if (direction === "newest") {
+    return {
+      OR: [
+        { createdAt: { eq: cursor.createdAt }, id: { lt: cursor.id } },
+        { createdAt: { lt: cursor.createdAt } },
+      ],
+    };
+  }
+
+  return {
+    OR: [
+      { createdAt: { eq: cursor.createdAt }, id: { gt: cursor.id } },
+      { createdAt: { gt: cursor.createdAt } },
+    ],
+  };
+}
+
 async function listByDate(
   db: Database,
   getFileUrl: (storageKey: string) => Promise<string>,
@@ -277,22 +300,7 @@ async function listByDate(
   const typeId = typeSlug ? await resolveTypeId(db, typeSlug) : null;
   if (typeSlug && !typeId) return [];
 
-  const cursorCondition =
-    cursor && direction === "newest"
-      ? {
-          OR: [
-            { createdAt: { eq: cursor.createdAt }, id: { lt: cursor.id } },
-            { createdAt: { lt: cursor.createdAt } },
-          ],
-        }
-      : cursor && direction === "oldest"
-        ? {
-            OR: [
-              { createdAt: { eq: cursor.createdAt }, id: { gt: cursor.id } },
-              { createdAt: { gt: cursor.createdAt } },
-            ],
-          }
-        : {};
+  const cursorCondition = buildDateCursorCondition(cursor, direction);
 
   const rows = await db.query.snackItems.findMany({
     orderBy: (table) =>

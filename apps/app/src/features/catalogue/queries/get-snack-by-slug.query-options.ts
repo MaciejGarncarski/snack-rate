@@ -8,5 +8,7 @@ export const getSnackBySlugQueryOptions = (slug: string) =>
     queryFn: () => {
       return client.snacks.getBySlug({ slug });
     },
+    // SAFETY: the route loader throws notFound() when the query returns null,
+    // so every suspense consumer of this query receives a non-null snack.
     select: (data) => data!,
   });

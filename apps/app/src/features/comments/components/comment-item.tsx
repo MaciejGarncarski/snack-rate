@@ -1,6 +1,6 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { ChevronDown } from "lucide-react";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 import { SnackRating } from "#/components/snacks/snack-rating";
 import { Button } from "#/components/ui/button";
@@ -66,6 +66,26 @@ export function CommentItem({
     );
   }
 
+  let repliesContent: ReactNode;
+  if (repliesQuery.isPending) {
+    repliesContent = <p className="text-muted-foreground ml-4 text-sm">Ładowanie odpowiedzi…</p>;
+  } else if (repliesQuery.isError) {
+    repliesContent = (
+      <p className="text-destructive ml-4 text-sm">Nie udało się załadować odpowiedzi.</p>
+    );
+  } else {
+    repliesContent = repliesQuery.data.pages
+      .flatMap((page) => page.items)
+      .map((reply) => (
+        <CommentReply
+          key={reply.id}
+          reply={reply}
+          snackItemId={snackItemId}
+          parentCommentId={comment.id}
+        />
+      ));
+  }
+
   return (
     <div className="py-2 max-w-full relative">
       <Item variant="muted">
@@ -129,22 +149,7 @@ export function CommentItem({
 
       {isRepliesOpen && (
         <div className="flex flex-col gap-2">
-          {repliesQuery.isPending ? (
-            <p className="text-muted-foreground ml-4 text-sm">Ładowanie odpowiedzi…</p>
-          ) : repliesQuery.isError ? (
-            <p className="text-destructive ml-4 text-sm">Nie udało się załadować odpowiedzi.</p>
-          ) : (
-            repliesQuery.data.pages
-              .flatMap((page) => page.items)
-              .map((reply) => (
-                <CommentReply
-                  key={reply.id}
-                  reply={reply}
-                  snackItemId={snackItemId}
-                  parentCommentId={comment.id}
-                />
-              ))
-          )}
+          {repliesContent}
           {repliesQuery.data &&
             repliesQuery.data.pages.flatMap((page) => page.items).length === 0 && (
               <p className="text-muted-foreground ml-4 text-sm">Brak odpowiedzi.</p>

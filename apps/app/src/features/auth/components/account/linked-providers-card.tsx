@@ -54,6 +54,11 @@ const PROVIDERS: Array<{
   },
 ];
 
+function getLinkActionLabel(isPending: boolean, isLinked: boolean): string {
+  if (isLinked) return isPending ? "Odłączanie…" : "Odłącz";
+  return isPending ? "Łączenie…" : "Połącz";
+}
+
 export function LinkedProvidersCard() {
   const queryClient = useQueryClient();
   const accountsQuery = useSuspenseQuery(orpc.auth.listAccounts.queryOptions());
@@ -180,13 +185,7 @@ export function LinkedProvidersCard() {
                   }
                 }}
               >
-                {isPending
-                  ? isLinked
-                    ? "Odłączanie…"
-                    : "Łączenie…"
-                  : isLinked
-                    ? "Odłącz"
-                    : "Połącz"}
+                {getLinkActionLabel(isPending, isLinked)}
               </Button>
             </Item>
           );

@@ -6,12 +6,18 @@ function isValidEAN(ean: string): boolean {
   }
 
   const digits = ean.split("").map(Number);
-  const checkDigit = digits.pop()!;
+  const checkDigit = digits.at(-1);
+  if (checkDigit === undefined) {
+    return false;
+  }
 
-  const sum = digits.toReversed().reduce((acc, digit, index) => {
-    const weight = index % 2 === 0 ? 3 : 1;
-    return acc + digit * weight;
-  }, 0);
+  const sum = digits
+    .slice(0, -1)
+    .toReversed()
+    .reduce((acc, digit, index) => {
+      const weight = index % 2 === 0 ? 3 : 1;
+      return acc + digit * weight;
+    }, 0);
 
   const calculated = (10 - (sum % 10)) % 10;
 

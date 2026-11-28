@@ -117,7 +117,8 @@ export default function SnackImageSlider({ images, thumbnailUrls }: Props) {
 
   const emptySpaces = Math.max(MAXIMUM_IMAGES - images.length, 0);
 
-  const imageVariants = lightboxOpen ? noAnimationVariants : isMobile ? mobileVariants : variants;
+  const defaultImageVariants = isMobile ? mobileVariants : variants;
+  const imageVariants = lightboxOpen ? noAnimationVariants : defaultImageVariants;
 
   return (
     <>

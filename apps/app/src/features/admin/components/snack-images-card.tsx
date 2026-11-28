@@ -67,7 +67,9 @@ export function SnackImagesCard({ snack }: { snack: AdminSnackDetail }) {
     if (index < 0 || target < 0 || target >= defaultImages.length) return;
     const ordered = defaultImages.map((img) => img.id);
     const [moved] = ordered.splice(index, 1);
-    ordered.splice(target, 0, moved!);
+    if (!moved) return;
+
+    ordered.splice(target, 0, moved);
     reorderMutation.mutate({ snackItemId: snack.id, orderedImageIds: ordered });
   };
 

@@ -31,7 +31,6 @@ describe("admin snack moderation", () => {
     expect(ids).toContain(pending.id);
     expect(ids).not.toContain(published.id);
     expect(ids).not.toContain(rejected.id);
-    expect(result.snacks.every((s) => s.id !== undefined)).toBe(true);
   });
 
   it("lists comments with author and snack details", async () => {

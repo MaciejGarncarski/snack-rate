@@ -15,7 +15,7 @@ export async function checkS3(
   try {
     await exponentialBackoff(() => checkS3Once(s3, bucket, timeoutMs), {
       factor: 3,
-      retries: retries ?? 8,
+      retries,
       minTimeout: 100,
       maxTimeout: 1000,
       logger,

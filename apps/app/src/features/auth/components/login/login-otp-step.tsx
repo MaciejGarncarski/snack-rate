@@ -75,6 +75,10 @@ export function LoginOtpStep({ email, onBack }: LoginOtpStepProps) {
     }
   };
 
+  let resendLabel = "Wyślij kod ponownie";
+  if (cooldown > 0) resendLabel = `Wyślij ponownie za ${cooldown}s`;
+  if (isResending) resendLabel = "Wysyłanie...";
+
   return (
     <form
       className="p-6 md:p-8"
@@ -132,11 +136,7 @@ export function LoginOtpStep({ email, onBack }: LoginOtpStepProps) {
               turnstileRef.current?.reset();
             }}
           >
-            {isResending
-              ? "Wysyłanie..."
-              : cooldown > 0
-                ? `Wyślij ponownie za ${cooldown}s`
-                : "Wyślij kod ponownie"}
+            {resendLabel}
           </Button>
         </Field>
       </FieldGroup>

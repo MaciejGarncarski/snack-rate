@@ -143,10 +143,8 @@ export function createAdminRepository({
         ];
       });
 
-      const nextCursor =
-        hasMore && sliced.length > 0
-          ? encodeCursor(sliced.at(-1)!.createdAt, sliced.at(-1)!.id)
-          : null;
+      const lastItem = sliced.at(-1);
+      const nextCursor = hasMore && lastItem ? encodeCursor(lastItem.createdAt, lastItem.id) : null;
 
       return { comments, nextCursor };
     },
@@ -239,10 +237,8 @@ export function createAdminRepository({
         })),
       );
 
-      const nextCursor =
-        hasMore && sliced.length > 0
-          ? encodeCursor(sliced.at(-1)!.createdAt, sliced.at(-1)!.id)
-          : null;
+      const lastItem = sliced.at(-1);
+      const nextCursor = hasMore && lastItem ? encodeCursor(lastItem.createdAt, lastItem.id) : null;
 
       return { snacks, nextCursor };
     },

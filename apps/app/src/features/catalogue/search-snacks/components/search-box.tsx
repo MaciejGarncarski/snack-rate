@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "motion/react";
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 
 import { SearchBoxInput } from "#/features/catalogue/search-snacks/components/search-box-input";
 import { SearchBoxMessage } from "#/features/catalogue/search-snacks/components/search-box-message";
@@ -50,6 +50,24 @@ export function NavbarSearchBox() {
     setSuggestionsOpen(true);
   };
 
+  const isBusy = isLoading || isDebouncing;
+
+  let searchResults: ReactNode;
+  if (data?.length === 0) {
+    searchResults = <SearchBoxMessage message="Brak wyników" />;
+  } else if (isBusy) {
+    searchResults = <SearchBoxMessage message="Ładowanie..." />;
+  } else {
+    searchResults = (
+      <SearchBoxResults
+        onLinkClick={handleClose}
+        listRef={suggestionListContainerRef}
+        selectedIndex={selectedIndex}
+        items={data ?? []}
+      />
+    );
+  }
+
   return (
     <div ref={containerRef} className="relative w-full">
       <div className="max-w-50 md:max-w-72">
@@ -74,18 +92,7 @@ export function NavbarSearchBox() {
             exit={{ opacity: 0 }}
             className="absolute overflow-hidden left-1/2 backdrop-blur-xl border border-border -translate-x-1/2 mt-2 w-64 rounded-3xl md:p-2 bg-popover/85 text-sm shadow-xl md:top-9 md:w-84"
           >
-            {data?.length === 0 ? (
-              <SearchBoxMessage message="Brak wyników" />
-            ) : isLoading || isDebouncing ? (
-              <SearchBoxMessage message="Ładowanie..." />
-            ) : (
-              <SearchBoxResults
-                onLinkClick={handleClose}
-                listRef={suggestionListContainerRef}
-                selectedIndex={selectedIndex}
-                items={data ?? []}
-              />
-            )}
+            {searchResults}
           </motion.div>
         )}
       </AnimatePresence>

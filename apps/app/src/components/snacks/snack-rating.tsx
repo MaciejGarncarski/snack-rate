@@ -68,13 +68,19 @@ const fontSizesMap = {
   lg: { value: "text-2xl", count: "text-base" },
 } satisfies Record<"xs" | "sm" | "md" | "lg", { value: string; count: string }>;
 
+const gapClassMap = {
+  xs: "gap-0.5",
+  sm: "gap-1",
+  md: "gap-1.5",
+  lg: "gap-2",
+} satisfies Record<"xs" | "sm" | "md" | "lg", string>;
+
 export function SnackRating({ rating, ratingCount, withText, size = "md" }: SnackRatingProps) {
   const value = Math.max(0, Math.min(10, rating));
   const starValue = value / 2;
   const color = getColorClass(value);
 
-  const gapClass =
-    size === "xs" ? "gap-0.5" : size === "sm" ? "gap-1" : size === "lg" ? "gap-2" : "gap-1.5";
+  const gapClass = gapClassMap[size];
 
   return (
     <div className="flex items-center gap-3">

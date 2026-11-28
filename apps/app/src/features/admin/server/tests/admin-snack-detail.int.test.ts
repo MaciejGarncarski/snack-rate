@@ -194,14 +194,14 @@ describe("admin snack images", () => {
     const result = await repository.deleteSnackImage(snack.id, middleDefaults[0].id);
 
     expect(result).not.toBeNull();
-    expect(result!.deletedKeys).toHaveLength(2);
-    expect([...result!.deletedKeys].toSorted()).toEqual([...deletedKeys].toSorted());
+    expect(result?.deletedKeys).toHaveLength(2);
+    expect(result?.deletedKeys?.toSorted()).toEqual(deletedKeys.toSorted());
 
     const detail = await repository.getSnack(snack.id);
     expect(detail).not.toBeNull();
-    const defaults = detail!.images.filter((img) => img.type === "default");
+    const defaults = detail?.images.filter((img) => img.type === "default");
     expect(defaults).toHaveLength(2);
-    expect(defaults.map((img) => img.sortOrder)).toEqual([0, 1]);
+    expect(defaults?.map((img) => img.sortOrder)).toEqual([0, 1]);
   });
 
   it("should return null for an unknown image", async () => {
