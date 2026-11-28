@@ -10,11 +10,11 @@ autoDedupe: true
 catalog:
   "@aws-sdk/client-s3": ^3.1178.0
   "@aws-sdk/lib-storage": ^3.1178.0
-  dotenv: "^17.3.1"
+  dotenv: ^17.4.2
   drizzle-kit: "1.0.0-rc.6"
   drizzle-orm: "1.0.0-rc.6"
   drizzle-seed: "1.0.0-rc.5"
-  nanoid: "5.1.15"
+  nanoid: "5.1.16"
   p-retry: ^8.0.1
   pg: ^8.23.1
   pg-boss: ^12.40.0
@@ -25,8 +25,8 @@ catalog:
   zod: ^4.6.7
   sharp: ^0.35.5
   uuidv7: "^1.2.1"
-  react: "^19.3.0"
-  react-dom: "^19.3.0"
+  react: "^19.3.1"
+  react-dom: "^19.3.1"
   "@types/node": ^26.6.11
   "@types/pg": "^8.23.1"
   "@types/react": ^19.3.3
@@ -62,12 +62,12 @@ minimumReleaseAgeExclude:
   - "@tanstack/start-server-core@1.169.42"
   - "@tanstack/start-storage-context@1.167.39"
   - nitro@3.0.261029-rc
-  - "tsrs@7.1.0-beta.tsrs3"
-  - "@tsrs/darwin-arm64@7.1.0-beta.tsrs3"
-  - "@tsrs/darwin-x64@7.1.0-beta.tsrs3"
-  - "@tsrs/linux-arm64-gnu@7.1.0-beta.tsrs3"
-  - "@tsrs/linux-arm64-musl@7.1.0-beta.tsrs3"
-  - "@tsrs/linux-x64-gnu@7.1.0-beta.tsrs3"
-  - "@tsrs/linux-x64-musl@7.1.0-beta.tsrs3"
-  - "@tsrs/win32-arm64@7.1.0-beta.tsrs3"
-  - "@tsrs/win32-x64@7.1.0-beta.tsrs3"
+  - "tsrs@7.1.0-beta.tsrs5"
+  - "@tsrs/darwin-arm64@7.1.0-beta.tsrs5"
+  - "@tsrs/darwin-x64@7.1.0-beta.tsrs5"
+  - "@tsrs/linux-arm64-gnu@7.1.0-beta.tsrs5"
+  - "@tsrs/linux-arm64-musl@7.1.0-beta.tsrs5"
+  - "@tsrs/linux-x64-gnu@7.1.0-beta.tsrs5"
+  - "@tsrs/linux-x64-musl@7.1.0-beta.tsrs5"
+  - "@tsrs/win32-arm64@7.1.0-beta.tsrs5"
+  - "@tsrs/win32-x64@7.1.0-beta.tsrs5"
