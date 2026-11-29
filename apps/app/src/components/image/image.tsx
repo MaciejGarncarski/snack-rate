@@ -70,7 +70,9 @@ function ImageInner({
   const [underlayHidden, setUnderlayHidden] = useState(() => !!src && hasImageLoaded(src));
 
   useEffect(() => {
-    if (status !== "loaded") return;
+    if (status !== "loaded") {
+      return;
+    }
 
     const timer = window.setTimeout(() => setUnderlayHidden(true), FADE_DURATION_MS);
 
@@ -79,10 +81,14 @@ function ImageInner({
 
   const handleRef = useCallback(
     (img: HTMLImageElement | null) => {
-      if (!img?.complete) return;
+      if (!img?.complete) {
+        return;
+      }
 
       if (img.naturalWidth > 0) {
-        if (src) markImageLoaded(src);
+        if (src) {
+          markImageLoaded(src);
+        }
         setStatus("loaded");
         setUnderlayHidden(true);
       } else {
@@ -152,7 +158,9 @@ function ImageInner({
             onLoad={(event) => {
               const img = event.currentTarget;
 
-              if (src) markImageLoaded(src);
+              if (src) {
+                markImageLoaded(src);
+              }
               revealAfterDecode(img, () => {
                 setStatus((current) => (current === "error" ? current : "loaded"));
               });

@@ -65,13 +65,17 @@ export function BarcodeScannerDialog({ open, onOpenChange, onScan }: BarcodeScan
   );
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      return;
+    }
     let cancelled = false;
 
     const stopScanner = async () => {
       const scanner = scannerRef.current;
       scannerRef.current = null;
-      if (!scanner) return;
+      if (!scanner) {
+        return;
+      }
 
       try {
         if (scanner.getState() === Html5QrcodeScannerState.SCANNING) {

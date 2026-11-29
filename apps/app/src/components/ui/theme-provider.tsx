@@ -57,12 +57,16 @@ export function ThemeProvider({ children, storageKey = "theme" }: ThemeProviderP
   }, [storageKey]);
 
   useEffect(() => {
-    if (!mounted) return;
+    if (!mounted) {
+      return;
+    }
     applyTheme(resolveTheme(osPrefersDark, override));
   }, [override, mounted, osPrefersDark]);
 
   useEffect(() => {
-    if (!mounted) return;
+    if (!mounted) {
+      return;
+    }
 
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     const onChange = () => {
@@ -104,6 +108,8 @@ export function ThemeProvider({ children, storageKey = "theme" }: ThemeProviderP
 
 export function useTheme() {
   const context = useContext(ThemeProviderContext);
-  if (context === undefined) throw new Error("useTheme must be used within a ThemeProvider");
+  if (context === undefined) {
+    throw new Error("useTheme must be used within a ThemeProvider");
+  }
   return context;
 }

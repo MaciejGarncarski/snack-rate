@@ -13,7 +13,9 @@ if (!dbUrl) {
 }
 
 export async function startQueue() {
-  if (boss) return;
+  if (boss) {
+    return;
+  }
 
   boss = new PgBoss({
     connectionString: dbUrl,
@@ -30,7 +32,9 @@ export async function startQueue() {
 }
 
 export async function stopQueue() {
-  if (!boss) return;
+  if (!boss) {
+    return;
+  }
   await boss.stop({ graceful: true, timeout: ms("30s") });
   boss = null;
   knownQueues.clear();

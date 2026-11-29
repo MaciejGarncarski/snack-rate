@@ -100,7 +100,9 @@ export default function SnackImageSlider({ images, thumbnailUrls }: Props) {
   const isMobile = useIsMobile();
 
   const goTo = (newIndex: number) => {
-    if (images.length === 0 || newIndex === index) return;
+    if (images.length === 0 || newIndex === index) {
+      return;
+    }
     setDirection(newIndex > index ? 1 : -1);
     setIndex(newIndex);
   };

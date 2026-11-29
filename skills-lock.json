@@ -3,17 +3,17 @@
   "skills": {
     "typescript-readability": {
       "source": "MaciejGarncarski/ai-skills",
-      "commit": "f77267bed32bf51fe8d161cda79d39557f05d080",
+      "commit": "ed18cf826b203359ddf3a1ce46301f8487ac6529",
       "sourceType": "github",
       "skillPath": "typescript-readability/SKILL.md",
-      "computedHash": "163578b4b3f0074291408c3a7bfb004661cd22e6b3ce164c1bf0f0411b49568e"
+      "computedHash": "2910f4783398bcac3afc50c720b7487fcc82359a5493f572344fc43c920c219a"
     },
     "typescript-testing": {
       "source": "MaciejGarncarski/ai-skills",
-      "commit": "4f66cad27a5e2538ddde49fc1c5d58aa508be28a",
+      "commit": "ed18cf826b203359ddf3a1ce46301f8487ac6529",
       "sourceType": "github",
       "skillPath": "typescript-testing/SKILL.md",
-      "computedHash": "dedf94b3bf1d569ea1bd3c0847f505af3903b5a22cc5a59c9ad32a79b1e0d536"
+      "computedHash": "041654c890b05eb961e4dbce16919a254fc862f7169c56d79bdc200e23f9213d"
     }
   }
 }

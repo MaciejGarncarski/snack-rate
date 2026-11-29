@@ -21,7 +21,9 @@ export function useSwipeNavigation({
   }, [onSwipeLeft, onSwipeRight]);
 
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled) {
+      return;
+    }
 
     const SWIPE_THRESHOLD = 50;
     const VELOCITY_THRESHOLD = 0.3;
@@ -40,7 +42,9 @@ export function useSwipeNavigation({
     };
 
     const handleTouchEnd = (e: TouchEvent) => {
-      if (!touchStartRef.current) return;
+      if (!touchStartRef.current) {
+        return;
+      }
       if (scaleRef.current !== 1) {
         touchStartRef.current = null;
         return;

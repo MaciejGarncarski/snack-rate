@@ -127,7 +127,9 @@ function ProfileHeader() {
   const onFileChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     event.target.value = "";
-    if (!file) return;
+    if (!file) {
+      return;
+    }
     if (!file.type.startsWith("image/")) {
       toast.error("Wybierz plik graficzny (JPEG, PNG, WebP, AVIF).");
       return;
@@ -140,7 +142,9 @@ function ProfileHeader() {
   };
 
   const onSaveName = () => {
-    if (!canSaveName) return;
+    if (!canSaveName) {
+      return;
+    }
     updateProfile.mutate(
       { name: trimmedName },
       {

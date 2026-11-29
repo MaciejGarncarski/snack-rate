@@ -23,9 +23,11 @@ describe("list snacks feed", () => {
 
     const result = await listSnacksUseCase({ limit: 10, cursor: undefined }, repository);
 
-    expect(result.items.length).toBeGreaterThanOrEqual(2);
-    expect(result.items.some((s) => s.id === snack1.id)).toBe(true);
-    expect(result.items.some((s) => s.id === snack2.id)).toBe(true);
+    expect(result.items).toHaveLength(2);
+    expect(result.items.map((snack) => snack.id)).toEqual(
+      expect.arrayContaining([snack1.id, snack2.id]),
+    );
+    expect(result.nextCursor).toBeNull();
   });
 
   it("should return nextCursor when there are more items", async () => {
@@ -48,32 +50,29 @@ describe("list snacks feed", () => {
   });
 
   it("should paginate using cursor", async () => {
-    const allItems = await Promise.all(
-      Array.from({ length: 5 }, (_, i) => createSnack({ name: `Cursor Snack ${i}` })),
+    await Promise.all(
+      Array.from({ length: 5 }, (_, index) => createSnack({ name: `Cursor Snack ${index}` })),
     );
-
-    const allIds = allItems
-      .map((s) => s.id)
-      .toSorted()
-      .toReversed();
 
     const page1 = await listSnacksUseCase({ limit: 2, cursor: undefined }, repository);
-    const page2 = await listSnacksUseCase(
-      // oxlint-disable-next-line vitest/no-conditional-in-test
-      { limit: 2, cursor: page1.nextCursor ?? undefined },
-      repository,
-    );
-    const page3 = await listSnacksUseCase(
-      // oxlint-disable-next-line vitest/no-conditional-in-test
-      { limit: 2, cursor: page2.nextCursor ?? undefined },
-      repository,
-    );
+    expect(page1.nextCursor).not.toBeNull();
+    if (page1.nextCursor === null) {
+      throw new Error("Expected page1.nextCursor to be set");
+    }
 
-    const collected = [...page1.items, ...page2.items, ...page3.items].map((s) => s.id);
+    const page2 = await listSnacksUseCase({ limit: 2, cursor: page1.nextCursor }, repository);
+    expect(page2.nextCursor).not.toBeNull();
+    if (page2.nextCursor === null) {
+      throw new Error("Expected page2.nextCursor to be set");
+    }
+
+    const page3 = await listSnacksUseCase({ limit: 2, cursor: page2.nextCursor }, repository);
+
+    const collected = [...page1.items, ...page2.items, ...page3.items].map((snack) => snack.id);
 
     expect(collected).toHaveLength(5);
     expect(new Set(collected).size).toBe(5);
-    expect(collected.toSorted()).toEqual(allIds.toSorted());
+    expect(page3.nextCursor).toBeNull();
   });
 
   it("should return empty items when no snacks exist", async () => {

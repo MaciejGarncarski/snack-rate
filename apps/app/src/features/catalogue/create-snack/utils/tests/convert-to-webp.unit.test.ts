@@ -1,7 +1,14 @@
 // @vitest-environment jsdom
+import { afterEach, vi } from "vitest";
+
 import { OPTIMIZED_QUALITY } from "#/const/image-const";
 import { convertToWebp } from "#/features/catalogue/create-snack/utils/convert-to-webp";
 import { validateImage } from "#/features/catalogue/create-snack/utils/validate-image";
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
 
 const BITMAP = { width: 800, height: 600, close: vi.fn<() => void>() };
 
@@ -52,9 +59,6 @@ describe("convertToWebp", () => {
     expect(result.name).toBe("photo.webp");
     expect(toBlobCalls[0]?.type).toBe("image/webp");
     expect(toBlobCalls[0]?.quality).toBeCloseTo(OPTIMIZED_QUALITY / 100);
-
-    vi.unstubAllGlobals();
-    vi.restoreAllMocks();
   });
 
   it("downscales to the output bounding box", async () => {
@@ -71,9 +75,6 @@ describe("convertToWebp", () => {
     await convertToWebp(file);
 
     expect(Math.max(canvas.width, canvas.height)).toBeLessThanOrEqual(1200);
-
-    vi.unstubAllGlobals();
-    vi.restoreAllMocks();
   });
 });
 
@@ -108,8 +109,5 @@ describe("validateImage with conversion", () => {
 
     expect(result).toBeInstanceOf(File);
     expect((result as File).type).toBe("image/webp");
-
-    vi.unstubAllGlobals();
-    vi.restoreAllMocks();
   });
 });

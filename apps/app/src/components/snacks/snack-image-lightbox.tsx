@@ -35,7 +35,9 @@ export function SnackImageLightbox({
   const scaleRef = useRef(1);
 
   const goTo = (newIndex: number) => {
-    if (count === 0) return;
+    if (count === 0) {
+      return;
+    }
     onIndexChange((newIndex + count) % count);
   };
 
@@ -61,7 +63,9 @@ export function SnackImageLightbox({
 
   const xOffset = direction === "next" ? 10 : -10;
 
-  if (count === 0) return null;
+  if (count === 0) {
+    return null;
+  }
 
   return (
     <DialogOverlay
