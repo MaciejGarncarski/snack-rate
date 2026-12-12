@@ -14,12 +14,6 @@ import {
   CardHeader,
   CardTitle,
 } from "#/components/ui/card";
-import { useIsMobile } from "#/hooks/use-mobile";
-
-const itemVariants = {
-  hidden: { opacity: 0 },
-  show: { opacity: 1 },
-};
 
 type Props = {
   name: string;
@@ -44,27 +38,22 @@ export function SnacksListItem({
   description,
   slug,
   rating,
+  ratingCount,
   type,
+  layout,
   lazy,
   images,
-  ratingCount,
-  layout,
 }: Props) {
-  const isLongDescription = description && description.length > 100;
-  const truncatedDescription = isLongDescription ? description.slice(0, 100) + "..." : description;
-
-  const isMobile = useIsMobile();
-  const imageThumbnail = images.filter((image) => image.type === "thumbnail")[0];
+  const thumbnail = images.find((image) => image.type === "thumbnail");
+  const mainImage = images.find((image) => image.type === "default") ?? images[0];
   const isOneColumnLayout = layout === "1col";
 
   return (
     <motion.li
-      layout={isMobile ? false : "position"}
-      variants={itemVariants}
-      initial="hidden"
-      animate="show"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
+      transition={{ duration: 0.2, ease: "easeOut" }}
       className="w-full"
     >
       <Link
@@ -72,7 +61,7 @@ export function SnacksListItem({
         params={{ slug }}
         className="block h-full rounded-3xl sm:rounded-4xl relative overflow-hidden p-0.75 group"
       >
-        <GlowingImgBorder imgSrc={images[0]?.url} />
+        <GlowingImgBorder imgSrc={mainImage?.url} />
         <Card
           className={cn(
             "flex h-full flex-row items-stretch relative overflow-hidden p-0 rounded-3xl sm:rounded-4xl gap-2 sm:gap-1 transition-all duration-500 ease-out group-hover:shadow-lg group-hover:bg-card/85 backdrop-blur-3xl",
@@ -81,8 +70,8 @@ export function SnacksListItem({
         >
           <Image
             lazy={lazy}
-            placeholderSrc={imageThumbnail?.url}
-            src={images[0]?.url}
+            placeholderSrc={thumbnail?.url}
+            src={mainImage?.url}
             alt={name}
             blurBackground
             containerClassName={cn(
@@ -100,12 +89,7 @@ export function SnacksListItem({
           >
             <CardHeader className="gap-1.5 sm:gap-2 p-0">
               <CardAction>
-                <Badge
-                  variant={"outline"}
-                  className="bg-primary/80 ring border-0 ring-primary/50 rounded-full font-semibold text-white text-xs sm:text-sm h-5 sm:h-6 px-2 sm:px-2 py-0 sm:py-1"
-                >
-                  {type}
-                </Badge>
+                <Badge variant="outline">{type}</Badge>
               </CardAction>
               <CardTitle
                 className={cn(
@@ -121,7 +105,7 @@ export function SnacksListItem({
                   isOneColumnLayout && "sm:text-base max-w-[40ch]",
                 )}
               >
-                {truncatedDescription ?? "Ten produkt nie ma jeszcze opisu."}
+                {description ?? "Ten produkt nie ma jeszcze opisu."}
               </CardDescription>
             </CardHeader>
             <CardFooter className="mt-auto p-0">

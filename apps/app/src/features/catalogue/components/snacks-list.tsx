@@ -43,9 +43,9 @@ export function SnacksList({
   if (isEmpty) {
     return (
       <motion.div
-        initial={{ opacity: 0, y: 8 }}
+        initial={{ opacity: 0, y: 3 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3 }}
+        transition={{ duration: 0.2 }}
         className="flex w-full items-center justify-center"
       >
         <Empty>
@@ -82,9 +82,9 @@ export function SnacksList({
             .map((snack, idx) => (
               <SnacksListItem
                 lazy={idx > 1}
-                layout={layout}
                 key={snack.slug}
                 name={snack.name}
+                layout={layout}
                 description={snack.description}
                 slug={snack.slug}
                 rating={snack.rating.avg}

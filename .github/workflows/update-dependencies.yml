@@ -1,0 +1,41 @@
+name: Update dependencies
+
+on:
+  schedule:
+    - cron: "0 0 * * 1" # Every Monday at midnight UTC
+  workflow_dispatch: {}
+
+concurrency:
+  group: update-dependencies
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update dependencies
+    runs-on: ubuntu-latest
+    if: github.repository == 'MaciejGarncarski/snack-rate' # Don't run on forks
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      # Installs the pnpm version from `packageManager` and Node.js 26
+      # (the runtime pinned in mise.toml).
+      - name: Setup pnpm and Node.js
+        uses: pnpm/setup@v3
+        with:
+          runtime: node@26
+          cache: true
+
+      - name: Update dependencies
+        uses: pnpm/update@v0
+        with:
+          # A PAT makes CI run on the opened PR; falls back to GITHUB_TOKEN.
+          token: ${{ secrets.UPDATE_TOKEN || github.token }}
+          verify: |
+            pnpm typecheck
+            pnpm lint
+            pnpm test:unit

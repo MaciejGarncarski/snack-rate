@@ -10,7 +10,6 @@ import {
   Zap,
   type LucideIcon,
 } from "lucide-react";
-import { motion } from "motion/react";
 
 import {
   Select,
@@ -108,30 +107,29 @@ export function CategoryFilter({ activeSlug }: Props) {
         const isActive = (activeSlug ?? "") === type.slug;
         const Icon = getTypeIcon(type.slug);
         return (
-          <motion.span key={type.slug} whileTap={{ scale: 0.95 }} className="shrink-0">
-            <Link
-              to="/"
-              preload="intent"
-              search={(prev) => {
-                if (!type.slug) {
-                  const next = { ...prev };
-                  delete next.category;
-                  return next;
-                }
-                return { ...prev, category: type.slug };
-              }}
-              aria-current={isActive ? "true" : undefined}
-              className={cn(
-                "flex h-8 items-center justify-center gap-2 rounded-full border px-3.5 text-sm whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background",
-                isActive
-                  ? "border-transparent bg-primary font-semibold text-primary-foreground hover:bg-primary/90"
-                  : "border-transparent bg-muted font-medium text-foreground hover:bg-accent hover:text-accent-foreground",
-              )}
-            >
-              <Icon aria-hidden className="size-4" />
-              {type.name}
-            </Link>
-          </motion.span>
+          <Link
+            key={type.slug}
+            to="/"
+            preload="intent"
+            search={(prev) => {
+              if (!type.slug) {
+                const next = { ...prev };
+                delete next.category;
+                return next;
+              }
+              return { ...prev, category: type.slug };
+            }}
+            aria-current={isActive ? "true" : undefined}
+            className={cn(
+              "flex h-8 items-center justify-center gap-2 rounded-full border px-3.5 text-sm whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background",
+              isActive
+                ? "border-transparent bg-primary font-semibold text-primary-foreground hover:bg-primary/90"
+                : "border-transparent bg-muted font-medium text-foreground hover:bg-accent hover:text-accent-foreground",
+            )}
+          >
+            <Icon aria-hidden className="size-4" />
+            {type.name}
+          </Link>
         );
       })}
     </div>

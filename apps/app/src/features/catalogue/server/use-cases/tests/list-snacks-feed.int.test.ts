@@ -56,17 +56,11 @@ describe("list snacks feed", () => {
 
     const page1 = await listSnacksUseCase({ limit: 2, cursor: undefined }, repository);
     expect(page1.nextCursor).not.toBeNull();
-    if (page1.nextCursor === null) {
-      throw new Error("Expected page1.nextCursor to be set");
-    }
 
-    const page2 = await listSnacksUseCase({ limit: 2, cursor: page1.nextCursor }, repository);
+    const page2 = await listSnacksUseCase({ limit: 2, cursor: page1.nextCursor! }, repository);
     expect(page2.nextCursor).not.toBeNull();
-    if (page2.nextCursor === null) {
-      throw new Error("Expected page2.nextCursor to be set");
-    }
 
-    const page3 = await listSnacksUseCase({ limit: 2, cursor: page2.nextCursor }, repository);
+    const page3 = await listSnacksUseCase({ limit: 2, cursor: page2.nextCursor! }, repository);
 
     const collected = [...page1.items, ...page2.items, ...page3.items].map((snack) => snack.id);
 
