@@ -39,17 +39,9 @@ export function initOpenTelemetry() {
   const enableMetrics = serverEnv.OBSERVABILITY_METRICS_ENABLED !== "false";
   const traceExporterUrl = resolveTraceExporterUrl(serverEnv.OTEL_EXPORTER_OTLP_ENDPOINT);
 
-  const sdk = new NodeSDK({
-    traceExporter:
-      enableTracing && traceExporterUrl
-        ? new OTLPTraceExporter({
-            url: traceExporterUrl,
-            timeoutMillis: ms("10s"),
-            concurrencyLimit: 10,
-          })
-        : undefined,
-    metricReader: enableMetrics
-      ? new PrometheusExporter(
+  const metricReaders = enableMetrics
+    ? [
+        new PrometheusExporter(
           {
             port: 9464,
             endpoint: "/metrics",
@@ -62,8 +54,20 @@ export function initOpenTelemetry() {
               logger.info({}, "Prometheus metrics server is running");
             }
           },
-        )
-      : undefined,
+        ),
+      ]
+    : [];
+
+  const sdk = new NodeSDK({
+    traceExporter:
+      enableTracing && traceExporterUrl
+        ? new OTLPTraceExporter({
+            url: traceExporterUrl,
+            timeoutMillis: ms("10s"),
+            concurrencyLimit: 10,
+          })
+        : undefined,
+    metricReaders,
     resource: resourceFromAttributes({
       [ATTR_SERVICE_NAME]: OTEL_SERVICE_NAME,
       [ATTR_SERVICE_VERSION]: OTEL_SERVICE_VERSION,
