@@ -12,7 +12,7 @@ const WRITE_PATHS = new Set([
   "comments.removeReaction",
 ]);
 
-function shouldLogInput(path: string[]): boolean {
+function shouldLogInput(path: readonly string[]): boolean {
   const joined = path.join(".");
   return WRITE_PATHS.has(joined);
 }
