@@ -1,12 +1,9 @@
 import { ImageOffIcon } from "lucide-react";
-import { useCallback, useEffect, useState, type ImgHTMLAttributes } from "react";
+import { useCallback, useState, type ImgHTMLAttributes } from "react";
 
 import { ImageBlur } from "#/components/image/image-blur";
 import { cn } from "#/lib/utils";
 import { hasImageLoaded, markImageLoaded } from "#/stores/image-load-store";
-
-// Keep in sync with the `duration-300` transition classes below.
-const FADE_DURATION_MS = 300;
 
 function DefaultError() {
   return (
@@ -23,9 +20,8 @@ function DefaultFallback() {
 type Status = "loading" | "loaded" | "error";
 
 /**
- * Reveals the image once its first frame is decoded, so the fade-in never
- * paints an undecoded (blank) frame. Falls back to an immediate reveal when
- * `decode()` is unavailable (e.g. jsdom).
+ * Settles the loaded state once the first frame is decoded. Falls back to an
+ * immediate reveal when `decode()` is unavailable (e.g. jsdom).
  */
 function revealAfterDecode(img: HTMLImageElement, reveal: () => void): void {
   try {
@@ -65,19 +61,6 @@ function ImageInner({
   const [status, setStatus] = useState<Status>(() =>
     src && hasImageLoaded(src) ? "loaded" : "loading",
   );
-  // The skeleton/placeholder crossfades out while the image fades in, and is
-  // only unmounted after the transition, so the container is never empty.
-  const [underlayHidden, setUnderlayHidden] = useState(() => !!src && hasImageLoaded(src));
-
-  useEffect(() => {
-    if (status !== "loaded") {
-      return;
-    }
-
-    const timer = window.setTimeout(() => setUnderlayHidden(true), FADE_DURATION_MS);
-
-    return () => window.clearTimeout(timer);
-  }, [status]);
 
   const handleRef = useCallback(
     (img: HTMLImageElement | null) => {
@@ -89,8 +72,9 @@ function ImageInner({
         if (src) {
           markImageLoaded(src);
         }
-        setStatus("loaded");
-        setUnderlayHidden(true);
+        revealAfterDecode(img, () => {
+          setStatus((current) => (current === "error" ? current : "loaded"));
+        });
       } else {
         setStatus("error");
       }
@@ -99,9 +83,10 @@ function ImageInner({
   );
 
   const aspectRatio = width && height ? `${Number(width)}/${Number(height)}` : undefined;
-
-  const showUnderlay = status !== "error" && !underlayHidden;
-  const underlayVisible = status !== "loaded";
+  // The placeholder/skeleton only shows while the image has no decoded frame to
+  // paint. The image itself is always visible, so the browser paints it as soon
+  // as it is ready — no blur lingering until hydration, decode or a crossfade.
+  const showUnderlay = status !== "error" && status !== "loaded";
 
   return (
     <div className={cn("relative overflow-hidden", containerClassName)} style={{ aspectRatio }}>
@@ -110,10 +95,7 @@ function ImageInner({
           src={placeholderSrc}
           alt=""
           aria-hidden="true"
-          className={cn(
-            "absolute inset-0 h-full w-full object-cover blur-xs transition-opacity duration-300",
-            underlayVisible ? "opacity-100" : "opacity-0",
-          )}
+          className="absolute inset-0 h-full w-full object-cover blur-xs"
           loading="eager"
           decoding="async"
           fetchPriority="low"
@@ -124,14 +106,7 @@ function ImageInner({
       )}
 
       {skeleton && !placeholderSrc && showUnderlay && (
-        <div
-          className={cn(
-            "absolute inset-0 transition-opacity duration-300",
-            underlayVisible ? "opacity-100" : "opacity-0",
-          )}
-        >
-          {fallbackComponent}
-        </div>
+        <div className="absolute inset-0">{fallbackComponent}</div>
       )}
 
       {status === "error" && errorComponent}
@@ -150,11 +125,7 @@ function ImageInner({
             loading={lazy ? "lazy" : "eager"}
             decoding="async"
             fetchPriority="auto"
-            className={cn(
-              "relative z-10 block transition-opacity duration-300",
-              status === "loaded" ? "opacity-100" : "opacity-0",
-              className,
-            )}
+            className={cn("relative z-10 block", className)}
             onLoad={(event) => {
               const img = event.currentTarget;
 

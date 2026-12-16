@@ -41,24 +41,12 @@ describe("Image", () => {
     vi.useRealTimers();
   });
 
-  it("should show the skeleton and fade the image in once it loads", () => {
-    vi.useFakeTimers();
-
+  it("should show the skeleton while loading and hide it once it loads", () => {
     const { container } = render(createElement(Image, { src: "first.webp", alt: "" }));
 
     expect(hasSkeleton(container)).toBe(true);
-    expect(getImg(container).className).toContain("opacity-0");
 
     fireLoad(container);
-
-    expect(getImg(container).className).toContain("opacity-100");
-    // The skeleton crossfades out under the image instead of disappearing
-    // instantly, so the container is never empty during the fade.
-    expect(hasSkeleton(container)).toBe(true);
-
-    act(() => {
-      vi.advanceTimersByTime(300);
-    });
 
     expect(hasSkeleton(container)).toBe(false);
   });
@@ -69,7 +57,6 @@ describe("Image", () => {
     const { container } = render(createElement(Image, { src: "second.webp", alt: "" }));
 
     expect(hasSkeleton(container)).toBe(false);
-    expect(getImg(container).className).toContain("opacity-100");
   });
 
   it("should not animate an image that already loaded in this session", () => {
@@ -80,7 +67,6 @@ describe("Image", () => {
     const { container } = render(createElement(Image, { src: "third.webp", alt: "" }));
 
     expect(hasSkeleton(container)).toBe(false);
-    expect(getImg(container).className).toContain("opacity-100");
   });
 
   it("should resolve the status again when src changes", () => {
@@ -90,7 +76,6 @@ describe("Image", () => {
     rerender(createElement(Image, { src: "fifth.webp", alt: "" }));
 
     expect(hasSkeleton(container)).toBe(true);
-    expect(getImg(container).className).toContain("opacity-0");
   });
 
   it("should swap a cached src for a loaded image without animating", () => {
@@ -102,7 +87,6 @@ describe("Image", () => {
     rerender(createElement(Image, { src: "sixth.webp", alt: "" }));
 
     expect(hasSkeleton(container)).toBe(false);
-    expect(getImg(container).className).toContain("opacity-100");
   });
 
   it("should render the error component when the image fails", () => {
