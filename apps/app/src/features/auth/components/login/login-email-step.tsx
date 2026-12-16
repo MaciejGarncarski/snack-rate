@@ -153,9 +153,10 @@ export function LoginEmailStep({ email, onEmailChange, onCodeSent }: LoginEmailS
             <span className="sr-only md:not-sr-only">Google</span>
           </Button>
         </Field>
+        <Field>
+          <TurnstileWidget onVerify={setToken} ref={turnstileRef} />
+        </Field>
       </FieldGroup>
-
-      <TurnstileWidget onVerify={setToken} ref={turnstileRef} />
     </form>
   );
 }
