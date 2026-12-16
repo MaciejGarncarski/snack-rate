@@ -27,6 +27,22 @@ const gitCommitSha = resolveGitCommitSha();
 const viteConfig = defineConfig({
   envDir: "../..",
   resolve: { tsconfigPaths: true },
+  environments: {
+    client: {
+      build: {
+        rolldownOptions: {
+          output: {
+            codeSplitting: {
+              inlineChunks: {
+                // Inline small shared chunks; maxDuplicatedSize (50 KiB default) caps extra copies.
+                maxSize: Infinity,
+              },
+            },
+          },
+        },
+      },
+    },
+  },
   define: {
     "import.meta.env.VITE_GIT_COMMIT_SHA": JSON.stringify(gitCommitSha),
   },
