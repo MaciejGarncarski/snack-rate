@@ -51,27 +51,9 @@ export async function setup(project: TestProject) {
 }
 
 export async function teardown() {
-  if (pgContainer) {
-    try {
-      const pgConfig = {
-        host: "localhost",
-        port: pgContainer.getPort(),
-        username: pgContainer.getUsername(),
-        password: pgContainer.getPassword(),
-      };
-      const adminPool = new Pool({
-        host: pgConfig.host,
-        port: pgConfig.port,
-        user: pgConfig.username,
-        password: pgConfig.password,
-        database: "postgres",
-      });
-      await adminPool.query(`DROP DATABASE IF EXISTS "${TEMPLATE_DB_NAME}" WITH (FORCE)`);
-      await adminPool.end();
-    } catch {
-      // best effort cleanup
-    }
-  }
+  // Stopping the container removes every database, template included.
+  // Dropping the template first only force-terminates connections a
+  // still-running worker could be using to create its database.
   await pgContainer?.stop();
   console.log("##### postgres stopped #####");
 }

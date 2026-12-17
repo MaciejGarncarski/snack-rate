@@ -38,6 +38,10 @@ beforeAll(async () => {
     password: dbConfig.password,
     database: dbName,
   });
+  // Teardown terminates idle clients (DROP ... WITH FORCE, container stop);
+  // pg re-emits that as a pool "error" (57P01) and crashes the worker when
+  // unhandled. Real failures still surface through queries.
+  dbPool.on("error", () => null);
 
   db = createDb(dbPool);
 });
