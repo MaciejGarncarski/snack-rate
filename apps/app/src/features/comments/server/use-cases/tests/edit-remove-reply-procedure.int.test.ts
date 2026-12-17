@@ -8,8 +8,8 @@ import {
   editReplyProcedure,
   removeReplyProcedure,
 } from "#/features/comments/comments.routes.server";
-import type { CommentsRepository } from "#/features/comments/server/repositories/comments.repository";
 import { createCommentsRepository } from "#/features/comments/server/repositories/comments.repository";
+import type { CommentsRepository } from "#/features/comments/server/repositories/comments.repository";
 import type { Database } from "#/infrastructure/db/db";
 import { createSnack } from "#/tests/fixtures";
 import { getDb } from "#/tests/setup.int";

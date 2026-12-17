@@ -1,6 +1,6 @@
 import { snackItemImages, snackItems } from "@snack-rate/db-schema/schema";
-import type { InferSelectModel } from "drizzle-orm";
 import { eq, and, or, lt, gt, asc, desc, isNull, type SQL } from "drizzle-orm";
+import type { InferSelectModel } from "drizzle-orm";
 
 import { Status, type SnackStatus } from "#/features/shared/value-objects/status.vo";
 import type { Database, DbTransaction } from "#/infrastructure/db/db";
