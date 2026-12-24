@@ -1,4 +1,4 @@
-ARG PNPM_VERSION=12.21.0
+ARG PNPM_VERSION=12.30.1
 
 FROM ghcr.io/pnpm/pnpm:${PNPM_VERSION}-alpine AS pnpm
 
