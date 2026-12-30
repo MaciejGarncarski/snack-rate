@@ -6,15 +6,19 @@ import { logger } from "#/observability/logger/logger";
 
 let boss: PgBoss | null = null;
 
-const dbUrl = serverEnv.PG_BOSS_DB_URL;
-
-if (!dbUrl) {
-  throw new Error("PG_BOSS_DB_URL is required");
-}
-
+// Read the env lazily, not at module load: importing this module (e.g. via
+// enqueue helpers) must not trigger server.env parsing — and its
+// process.exit on invalid env — in contexts like tests that never start
+// the queue.
 export async function startQueue() {
   if (boss) {
     return;
+  }
+
+  const dbUrl = serverEnv.PG_BOSS_DB_URL;
+
+  if (!dbUrl) {
+    throw new Error("PG_BOSS_DB_URL is required");
   }
 
   boss = new PgBoss({
