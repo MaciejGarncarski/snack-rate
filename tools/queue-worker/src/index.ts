@@ -5,6 +5,7 @@ import { PgBoss } from "pg-boss";
 import pino from "pino";
 
 import { handleImageProcessing } from "./image-processor.ts";
+import { handleDetectPrimaryColor } from "./primary-color.ts";
 import { sendLoginVerificationEmail } from "./login-verification.tsx";
 
 const logger = pino({ name: "pg-boss" });
@@ -73,6 +74,7 @@ async function startQueue(): Promise<void> {
   await boss.createQueue("echo");
   await boss.createQueue("imageResize");
   await boss.createQueue("loginVerification");
+  await boss.createQueue("detectPrimaryColor");
 
   await boss.work<{ message?: string }>("echo", { batchSize: 1 }, async ([job]) => {
     logger.info({ jobId: job.id, data: job.data }, "echo job");
@@ -89,6 +91,23 @@ async function startQueue(): Promise<void> {
       );
       return sendLoginVerificationEmail(job.data);
     },
+  );
+
+  // batchSize > 1 passes an array of jobs; every job in the batch must be
+  // handled or pg-boss marks the unhandled ones complete anyway.
+  await boss.work<{ snackItemId: string }>(
+    "detectPrimaryColor",
+    { batchSize: 3 },
+    async (jobs) =>
+      Promise.all(
+        jobs.map(async (job) => {
+          logger.info(
+            { jobId: job.id, snackItemId: job.data.snackItemId },
+            "detecting primary color",
+          );
+          return handleDetectPrimaryColor(job.data);
+        }),
+      ),
   );
 
   await boss.work<{ key: string }>("imageResize", { batchSize: 1 }, async ([job]) => {

@@ -9,7 +9,10 @@
   "dependencies": {
     "@aws-sdk/client-s3": "catalog:",
     "@react-email/render": "^2.3.2",
+    "@snack-rate/db-schema": "workspace:*",
     "@snack-rate/email-templates": "workspace:*",
+    "drizzle-orm": "catalog:",
+    "node-vibrant": "catalog:",
     "nodemailer": "^11.4.1",
     "p-retry": "catalog:",
     "pg": "^8.23.1",

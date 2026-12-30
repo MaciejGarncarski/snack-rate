@@ -20,6 +20,7 @@ catalog:
   p-retry: ^9.0.0
   pg: ^8.23.1
   pg-boss: ^12.43.0
+  node-vibrant: ^4.0.4
   pino: ^10.4.0
   tsx: ^4.23.16
   typescript: 7.1.2

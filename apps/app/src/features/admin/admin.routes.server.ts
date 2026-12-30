@@ -5,6 +5,7 @@ import { adminRepository } from "#/features/admin/server/admin.repository.instan
 import { getMainDb } from "#/infrastructure/db/db";
 import { baseProcedure } from "#/lib/orpc/procedure";
 import { adminAuthMiddleware } from "#/middlewares/auth-middleware.server.ts";
+import { enqueuePrimaryColorDetection } from "#/server/lib/primary-color.server";
 
 export const listAdminCommentsProcedure = baseProcedure
   .use(adminAuthMiddleware)
@@ -128,6 +129,8 @@ export const reorderSnackImagesProcedure = baseProcedure
         message: "Produkt nie znaleziony lub lista grafik jest niekompletna",
       });
     }
+    // Reordering changes which image is main, so its color may change too.
+    await enqueuePrimaryColorDetection(input.snackItemId);
     const snack = await adminRepository.getSnack(input.snackItemId);
     return { snack };
   });
@@ -145,6 +148,8 @@ export const deleteSnackImageProcedure = baseProcedure
     if (!result) {
       throw new ORPCError("NOT_FOUND", { message: "Grafika nie znaleziona" });
     }
+    // Deleting an image may promote a different main image.
+    await enqueuePrimaryColorDetection(input.snackItemId);
     const snack = await adminRepository.getSnack(input.snackItemId);
     return { snack };
   });

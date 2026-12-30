@@ -64,6 +64,7 @@ Verification happens in `apps/app/src/infrastructure/turnstile.ts` against
 | `POSTGRES_PASSWORD`       | dev + prod | Database password                                    |
 | `POSTGRES_DB`             | dev + prod | Database name                                        |
 | `DATABASE_URL`            | dev + prod | PostgreSQL connection string                         |
+| `DATABASE_URL_INTERNAL`   | dev + prod | App DB connection string for the queue worker (docker container); falls back to `DATABASE_URL` |
 | `PG_BOSS_DB_URL`          | dev + prod | Queue worker database connection string              |
 | `PG_BOSS_DB_URL_INTERNAL` | dev + prod | Queue worker db connection string (docker container) |
 | `PG_BOSS_MAINTENANCE_DB`  | dev + prod | Queue worker maintenance DB (default: postgres)      |

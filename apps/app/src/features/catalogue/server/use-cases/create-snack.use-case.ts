@@ -12,6 +12,7 @@ import { deletePublicFile } from "#/infrastructure/s3-client";
 import { snacksCreatedCounter } from "#/observability/counters";
 import { logger } from "#/observability/logger/logger";
 import { getActiveSpan } from "#/observability/tracing";
+import { enqueuePrimaryColorDetection } from "#/server/lib/primary-color.server";
 
 export async function createSnackUseCase(args: {
   input: CreateSnackInput;
@@ -55,6 +56,7 @@ export async function createSnackUseCase(args: {
     });
 
     snacksCreatedCounter.add(1);
+    await enqueuePrimaryColorDetection(snackId);
     return { slug: slug.getValue() };
   } catch (err) {
     await Promise.allSettled(

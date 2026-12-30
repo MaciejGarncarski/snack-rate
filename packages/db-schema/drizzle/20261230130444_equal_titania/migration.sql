@@ -1,0 +1,2 @@
+ALTER TABLE "snack_items" ADD COLUMN "primary_color" text;--> statement-breakpoint
+ALTER TABLE "snack_items" ADD CONSTRAINT "snack_items_primary_color_check" CHECK (primary_color IS NULL OR primary_color ~ '^#[0-9a-fA-F]{6}$');

@@ -1,0 +1,76 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "63f8b333-2f8d-49c3-a77a-6812be9dca57",
+  "prevIds": [
+    "803f2e58-7e1a-44f7-b014-bf6dad559ecd"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "snack_items",
+        "primary_color"
+      ],
+      "writes": [
+        "s|col|public.snack_items.primary_color",
+        "n|col|public.snack_items.primary_color",
+        "e|col|public.snack_items.primary_color"
+      ],
+      "reads": [
+        "n|tbl|public.snack_items",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "snack_items"
+      ],
+      "writes": [
+        "s|ck|public.snack_items.snack_items_primary_color_check",
+        "n|ck|public.snack_items.snack_items_primary_color_check",
+        "e|ck|public.snack_items.snack_items_primary_color_check",
+        "n|con|public.snack_items.snack_items_primary_color_check"
+      ],
+      "reads": [
+        "n|tbl|public.snack_items",
+        "n|sch|public",
+        "n|col|public.snack_items.primary_color"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "snack_items",
+        "name": "primary_color",
+        "type": "text",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "snack_items",
+        "name": "snack_items_primary_color_check",
+        "value": "primary_color IS NULL OR primary_color ~ '^#[0-9a-fA-F]{6}$'",
+        "entityType": "checks"
+      }
+    }
+  ]
+}

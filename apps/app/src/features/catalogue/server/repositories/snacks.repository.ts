@@ -29,6 +29,7 @@ export type SnackItem = {
   barcode: string | null;
   authorId: string | null;
   rating: { avg: number; count: number };
+  primaryColor: string | null;
   typeId: string;
   createdAt: Date;
   updatedAt: Date;
@@ -79,6 +80,7 @@ function toSnackItem(
     description: row.description,
     slug: row.slug,
     barcode: row.barcode,
+    primaryColor: row.primaryColor,
     authorId: row.authorId,
     rating: { avg: Number(row.avgRating), count: row.ratingCount },
     typeId: row.typeId,

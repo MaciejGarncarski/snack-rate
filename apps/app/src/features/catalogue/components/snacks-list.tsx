@@ -89,6 +89,7 @@ export function SnacksList({
                 slug={snack.slug}
                 rating={snack.rating.avg}
                 ratingCount={snack.rating.count}
+                primaryColor={snack.primaryColor}
                 type={snack.type.name}
                 images={snack.images}
               />

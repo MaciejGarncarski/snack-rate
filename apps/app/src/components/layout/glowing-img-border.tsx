@@ -1,8 +1,10 @@
 import { cn } from "cn";
-import { useInView } from "react-intersection-observer";
+
+import { DEFAULT_PRIMARY_COLOR } from "#/features/shared/value-objects/primary-color";
 
 type Props = {
-  imgSrc: string;
+  /** Detected dominant color of the snack's main image; gray until detected. */
+  color?: string | null;
   borderSize?: "xs" | "sm" | "md" | "lg" | "xl" | "xxl";
   children?: React.ReactNode;
 };
@@ -16,38 +18,30 @@ const SIZE_CLASSES: Record<NonNullable<Props["borderSize"]>, string> = {
   xxl: "p-4",
 };
 
-export function GlowingImgBorder({ imgSrc, children, borderSize }: Props) {
-  const { ref, inView } = useInView({
-    rootMargin: "100px",
-    threshold: 0,
-  });
+/**
+ * Colored glow behind (or border around) the content, tinted with the
+ * snack's detected dominant color. Replaces the old approach of rendering a
+ * second, blurred copy of the image: a solid color is far cheaper to paint.
+ */
+export function GlowingImgBorder({ color, children, borderSize }: Props) {
+  const resolvedColor = color ?? DEFAULT_PRIMARY_COLOR;
 
-  if (children) {
+  if (!children) {
     return (
       <div
-        ref={ref}
-        className={cn(
-          SIZE_CLASSES[borderSize ?? "md"],
-          "group relative h-full w-full overflow-hidden rounded-3xl",
-        )}
-      >
-        <GlowingImgBorder imgSrc={imgSrc} borderSize={borderSize} />
-        {children}
-      </div>
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 scale-105 rounded-3xl opacity-15 blur-2xl transition-opacity duration-500 ease-out select-none group-hover:opacity-30 group-focus:opacity-30 dark:opacity-25 dark:group-hover:opacity-45 dark:group-focus:opacity-45"
+        style={{ backgroundColor: resolvedColor }}
+      />
     );
   }
 
   return (
-    <>
-      <div ref={ref} />
-      {inView && (
-        <img
-          className="pointer-events-none absolute inset-0 top-1/2 left-1/2 -z-10 h-full w-full -translate-x-1/2 -translate-y-1/2 scale-200 animate-border-glow object-cover opacity-5 blur-[6px] contrast-500 saturate-150 transition-opacity duration-500 ease-out select-none paused group-hover:animate-border-glow group-hover:opacity-15 group-hover:running group-focus:animate-border-glow group-focus:opacity-15 group-focus:running dark:opacity-10 dark:group-hover:opacity-25 dark:group-focus:opacity-25"
-          src={imgSrc}
-          alt=""
-          aria-hidden="true"
-        />
-      )}
-    </>
+    <div
+      className={cn(SIZE_CLASSES[borderSize ?? "md"], "group relative h-full w-full rounded-3xl")}
+      style={{ backgroundColor: resolvedColor }}
+    >
+      {children}
+    </div>
   );
 }

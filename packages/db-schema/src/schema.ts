@@ -47,6 +47,9 @@ export const snackItems = pgTable(
     barcode: text("barcode"),
     avgRating: decimal("avg_rating", { precision: 4, scale: 2 }).notNull().default("0"),
     ratingCount: integer("rating_count").notNull().default(0),
+    // Dominant color of the main image, detected async by the queue worker.
+    // NULL until detected; the UI falls back to a default gray.
+    primaryColor: text("primary_color"),
     status: text("status").notNull().default("pending"), // 'pending' | 'published' | 'rejected'
     authorId: text("author_id").references(() => user.id, { onDelete: "set null" }),
     createdAt: timestamp("created_at", { precision: 3 }).notNull().defaultNow(),
@@ -64,6 +67,10 @@ export const snackItems = pgTable(
       .on(t.status, t.createdAt.desc(), t.id.desc())
       .where(sql`deleted_at IS NULL`),
     index("snack_items_author_id_idx").on(t.authorId),
+    check(
+      "snack_items_primary_color_check",
+      sql`primary_color IS NULL OR primary_color ~ '^#[0-9a-fA-F]{6}$'`,
+    ),
   ],
 );
 

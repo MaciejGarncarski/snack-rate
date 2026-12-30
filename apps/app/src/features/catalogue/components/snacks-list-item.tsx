@@ -14,6 +14,7 @@ import {
   CardHeader,
   CardTitle,
 } from "#/components/ui/card";
+import { DEFAULT_PRIMARY_COLOR } from "#/features/shared/value-objects/primary-color";
 
 type Props = {
   name: string;
@@ -21,6 +22,7 @@ type Props = {
   slug: string;
   rating: number;
   ratingCount: number;
+  primaryColor: string | null;
   type: string;
   layout: "1col" | "2col";
   lazy?: boolean;
@@ -39,6 +41,7 @@ export function SnacksListItem({
   slug,
   rating,
   ratingCount,
+  primaryColor,
   type,
   layout,
   lazy,
@@ -61,7 +64,7 @@ export function SnacksListItem({
         params={{ slug }}
         className="group relative block h-full overflow-hidden rounded-3xl p-0.75 sm:rounded-4xl"
       >
-        <GlowingImgBorder imgSrc={mainImage?.url} />
+        <GlowingImgBorder color={primaryColor} />
         <Card
           className={cn(
             "relative flex h-full flex-row items-stretch gap-2 overflow-hidden rounded-3xl p-0 backdrop-blur-3xl transition-all duration-500 ease-out group-hover:bg-card/85 group-hover:shadow-lg sm:gap-1 sm:rounded-4xl",
@@ -73,7 +76,7 @@ export function SnacksListItem({
             placeholderSrc={thumbnail?.url}
             src={mainImage?.url}
             alt={name}
-            blurBackground
+            backgroundColor={primaryColor ?? DEFAULT_PRIMARY_COLOR}
             containerClassName={cn(
               "aspect-4/5 w-28 shrink-0 overflow-hidden rounded-xl p-1 sm:w-32 lg:w-40",
               isOneColumnLayout && "lg:w-48",

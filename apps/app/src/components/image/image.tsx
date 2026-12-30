@@ -38,6 +38,8 @@ export interface ImageProps extends ImgHTMLAttributes<HTMLImageElement> {
   lazy?: boolean;
   skeleton?: boolean;
   blurBackground?: boolean;
+  /** Solid color painted behind the image until/if it loads (cheap alternative to blurBackground). */
+  backgroundColor?: string;
   placeholderSrc?: string;
 }
 
@@ -51,6 +53,7 @@ function ImageInner({
   lazy = true,
   skeleton = true,
   blurBackground = false,
+  backgroundColor,
   placeholderSrc,
   width,
   height,
@@ -113,6 +116,13 @@ function ImageInner({
 
       {src && status !== "error" && (
         <>
+          {backgroundColor && (
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 opacity-30"
+              style={{ backgroundColor }}
+            />
+          )}
           {blurBackground && status === "loaded" && <ImageBlur src={src} />}
 
           <img
