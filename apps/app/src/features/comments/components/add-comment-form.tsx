@@ -65,7 +65,7 @@ export function AddCommentForm({
 
   return (
     <form
-      className="flex w-full max-w-2xl mx-auto flex-col gap-5"
+      className="mx-auto flex w-full max-w-2xl flex-col gap-5"
       onSubmit={(e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -95,7 +95,7 @@ export function AddCommentForm({
                 placeholder="Co sądzisz o smaku, chrupkości, cenie…?"
                 value={field.state.value}
                 maxLength={MAXIMUM_COMMENT_BODY_LENGTH}
-                className="resize-y wrap-anywhere whitespace-pre-wrap w-full"
+                className="w-full resize-y wrap-anywhere whitespace-pre-wrap"
                 disabled={isPending}
                 onChange={(e) => field.handleChange(e.target.value)}
               />

@@ -68,10 +68,10 @@ export function CommentItem({
 
   let repliesContent: ReactNode;
   if (repliesQuery.isPending) {
-    repliesContent = <p className="text-muted-foreground ml-4 text-sm">Ładowanie odpowiedzi…</p>;
+    repliesContent = <p className="ml-4 text-sm text-muted-foreground">Ładowanie odpowiedzi…</p>;
   } else if (repliesQuery.isError) {
     repliesContent = (
-      <p className="text-destructive ml-4 text-sm">Nie udało się załadować odpowiedzi.</p>
+      <p className="ml-4 text-sm text-destructive">Nie udało się załadować odpowiedzi.</p>
     );
   } else {
     repliesContent = repliesQuery.data.pages
@@ -87,19 +87,19 @@ export function CommentItem({
   }
 
   return (
-    <div className="py-2 max-w-full relative">
+    <div className="relative max-w-full py-2">
       <Item variant="muted">
         <ItemHeader>
           <ItemTitle className="flex-wrap items-baseline">
             <span>{comment.authorName}</span>
             {comment.isUserAuthor && (
-              <span className="text-muted-foreground text-xs md:text-sm">(Ty)</span>
+              <span className="text-xs text-muted-foreground md:text-sm">(Ty)</span>
             )}
-            <span className="text-muted-foreground text-xs md:text-sm">
+            <span className="text-xs text-muted-foreground md:text-sm">
               {instant.toLocaleString("pl-PL")}
             </span>
             {comment.isEdited && (
-              <span className="text-muted-foreground text-xs md:text-sm">(edytowany)</span>
+              <span className="text-xs text-muted-foreground md:text-sm">(edytowany)</span>
             )}
           </ItemTitle>
 
@@ -152,7 +152,7 @@ export function CommentItem({
           {repliesContent}
           {repliesQuery.data &&
             repliesQuery.data.pages.flatMap((page) => page.items).length === 0 && (
-              <p className="text-muted-foreground ml-4 text-sm">Brak odpowiedzi.</p>
+              <p className="ml-4 text-sm text-muted-foreground">Brak odpowiedzi.</p>
             )}
           {repliesQuery.hasNextPage && (
             <div className="ml-2 py-1">

@@ -21,7 +21,7 @@ export function SearchBoxResults({ onLinkClick, listRef, selectedIndex, items }:
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         ref={listRef}
-        className="flex flex-col gap-1 md:gap-2 p-1"
+        className="flex flex-col gap-1 p-1 md:gap-2"
       >
         {items.map((item, index) => {
           const itemPrimaryImgThumb =
@@ -37,7 +37,7 @@ export function SearchBoxResults({ onLinkClick, listRef, selectedIndex, items }:
                   "relative flex w-full items-center gap-2.5 rounded-xl",
                   "py-2 pr-3 pl-3",
                   "text-sm font-medium",
-                  "outline-none transition-colors",
+                  "transition-colors outline-none",
                   "hover:bg-foreground/10 hover:text-accent-foreground",
                   "focus:bg-foreground/10 focus:text-accent-foreground",
                   index === selectedIndex && "bg-foreground/10 text-accent-foreground",

@@ -71,7 +71,7 @@ export function CreateSnackForm({ types }: Props) {
             return (
               <Field data-invalid={isInvalid}>
                 <FieldLabel htmlFor={field.name} className="text-sm">
-                  Rodzaj<span className="text-primary font-bold">*</span>
+                  Rodzaj<span className="font-bold text-primary">*</span>
                 </FieldLabel>
                 <Combobox
                   selectionMode="single"
@@ -118,7 +118,7 @@ export function CreateSnackForm({ types }: Props) {
             return (
               <Field data-invalid={isInvalid}>
                 <FieldLabel htmlFor={field.name} className="text-sm">
-                  Nazwa<span className="text-primary font-bold">*</span>
+                  Nazwa<span className="font-bold text-primary">*</span>
                 </FieldLabel>
                 <Input
                   placeholder="np. Coca-Cola Zero Sugar"

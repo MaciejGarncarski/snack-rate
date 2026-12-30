@@ -90,7 +90,7 @@ export function NavbarSearchBox() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute overflow-hidden left-1/2 backdrop-blur-xl border border-border -translate-x-1/2 mt-2 w-64 rounded-3xl md:p-2 bg-popover/85 text-sm shadow-xl md:top-9 md:w-84"
+            className="absolute left-1/2 mt-2 w-64 -translate-x-1/2 overflow-hidden rounded-3xl border border-border bg-popover/85 text-sm shadow-xl backdrop-blur-xl md:top-9 md:w-84 md:p-2"
           >
             {searchResults}
           </motion.div>

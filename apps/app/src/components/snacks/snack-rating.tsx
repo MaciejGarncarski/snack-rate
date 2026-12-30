@@ -36,7 +36,7 @@ const Star = ({
         className={cn(
           "absolute inset-0",
           sizeClass,
-          "text-muted-foreground/20 fill-muted-foreground/20",
+          "fill-muted-foreground/20 text-muted-foreground/20",
         )}
         strokeWidth={1.75}
         fill="transparent"
@@ -92,7 +92,7 @@ export function SnackRating({ rating, ratingCount, withText, size = "md" }: Snac
       </div>
 
       {withText && (
-        <span className={cn("tabular-nums relative top-px font-bold", fontSizesMap[size].value)}>
+        <span className={cn("relative top-px font-bold tabular-nums", fontSizesMap[size].value)}>
           {value.toFixed(1)}
         </span>
       )}
@@ -100,7 +100,7 @@ export function SnackRating({ rating, ratingCount, withText, size = "md" }: Snac
       {ratingCount !== undefined && (
         <span
           className={cn(
-            "tabular-nums relative top-px text-muted-foreground",
+            "relative top-px text-muted-foreground tabular-nums",
             fontSizesMap[size].count,
           )}
         >

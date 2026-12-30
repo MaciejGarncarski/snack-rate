@@ -1,9 +1,9 @@
 ARG APP_PORT=3000
-ARG PNPM_VERSION=12.30.1
+ARG PNPM_VERSION=12.31.0
 
 FROM ghcr.io/pnpm/pnpm:${PNPM_VERSION} AS pnpm
 
-FROM node:26.13.0-slim AS base
+FROM node:26.15.1-slim AS base
 ENV CI=true
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
@@ -35,7 +35,7 @@ COPY packages/db-schema ./packages/db-schema
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile --filter @snack-rate/app...
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm --filter @snack-rate/app build
 
-FROM node:26.13.0-slim
+FROM node:26.15.1-slim
 ARG APP_PORT=3000
 WORKDIR /app
 COPY --from=build /app/apps/app/.output ./

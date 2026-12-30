@@ -1,8 +1,8 @@
-ARG PNPM_VERSION=12.30.1
+ARG PNPM_VERSION=12.31.0
 
 FROM ghcr.io/pnpm/pnpm:${PNPM_VERSION}-alpine AS pnpm
 
-FROM node:26.13.0-alpine AS base
+FROM node:26.15.1-alpine AS base
 ENV CI=true
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
@@ -18,7 +18,7 @@ COPY tools/db-tool ./tools/db-tool
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile --filter @snack-rate/db-tool
 RUN pnpm deploy --filter @snack-rate/db-tool --prod /app/deploy
 
-FROM node:26.13.0-alpine
+FROM node:26.15.1-alpine
 COPY --from=builder /app/deploy /app
 ENV PATH="/app/node_modules/.bin:$PATH"
 WORKDIR /app/node_modules/@snack-rate/db-schema

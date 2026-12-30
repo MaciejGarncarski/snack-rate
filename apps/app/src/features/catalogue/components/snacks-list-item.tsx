@@ -59,12 +59,12 @@ export function SnacksListItem({
       <Link
         to="/produkt/$slug"
         params={{ slug }}
-        className="block h-full rounded-3xl sm:rounded-4xl relative overflow-hidden p-0.75 group"
+        className="group relative block h-full overflow-hidden rounded-3xl p-0.75 sm:rounded-4xl"
       >
         <GlowingImgBorder imgSrc={mainImage?.url} />
         <Card
           className={cn(
-            "flex h-full flex-row items-stretch relative overflow-hidden p-0 rounded-3xl sm:rounded-4xl gap-2 sm:gap-1 transition-all duration-500 ease-out group-hover:shadow-lg group-hover:bg-card/85 backdrop-blur-3xl",
+            "relative flex h-full flex-row items-stretch gap-2 overflow-hidden rounded-3xl p-0 backdrop-blur-3xl transition-all duration-500 ease-out group-hover:bg-card/85 group-hover:shadow-lg sm:gap-1 sm:rounded-4xl",
             isOneColumnLayout && "sm:gap-4",
           )}
         >
@@ -75,25 +75,25 @@ export function SnacksListItem({
             alt={name}
             blurBackground
             containerClassName={cn(
-              "w-28 sm:w-32 lg:w-40 shrink-0 aspect-4/5 rounded-xl overflow-hidden p-1",
+              "aspect-4/5 w-28 shrink-0 overflow-hidden rounded-xl p-1 sm:w-32 lg:w-40",
               isOneColumnLayout && "lg:w-48",
             )}
-            className="h-full w-full object-cover rounded-xl sm:rounded-3xl"
+            className="h-full w-full rounded-xl object-cover sm:rounded-3xl"
           />
 
           <div
             className={cn(
-              "flex min-w-0 flex-1 flex-col justify-between gap-2 sm:gap-(--card-spacing) py-2.5 sm:py-(--card-spacing) pr-3 sm:px-3 relative z-10",
+              "relative z-10 flex min-w-0 flex-1 flex-col justify-between gap-2 py-2.5 pr-3 sm:gap-(--card-spacing) sm:px-3 sm:py-(--card-spacing)",
               isOneColumnLayout && "lg:pr-6",
             )}
           >
-            <CardHeader className="gap-1.5 sm:gap-2 p-0">
+            <CardHeader className="gap-1.5 p-0 sm:gap-2">
               <CardAction>
                 <Badge variant="outline">{type}</Badge>
               </CardAction>
               <CardTitle
                 className={cn(
-                  "pr-8 sm:pr-6 text-xs sm:text-base leading-tight line-clamp-2 text-balance",
+                  "line-clamp-2 pr-8 text-xs leading-tight text-balance sm:pr-6 sm:text-base",
                   isOneColumnLayout && "sm:text-xl",
                 )}
               >
@@ -101,8 +101,8 @@ export function SnacksListItem({
               </CardTitle>
               <CardDescription
                 className={cn(
-                  "line-clamp-2 sm:line-clamp-3 text-xs sm:text-sm leading-snug sm:leading-normal text-pretty",
-                  isOneColumnLayout && "sm:text-base max-w-[40ch]",
+                  "line-clamp-2 text-xs leading-snug text-pretty sm:line-clamp-3 sm:text-sm sm:leading-normal",
+                  isOneColumnLayout && "max-w-[40ch] sm:text-base",
                 )}
               >
                 {description ?? "Ten produkt nie ma jeszcze opisu."}

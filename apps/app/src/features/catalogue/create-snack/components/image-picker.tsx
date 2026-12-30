@@ -104,7 +104,7 @@ export function ImagePicker({ onChange }: Props) {
           <div className="absolute -top-2 left-1/2 h-5 w-16 -translate-x-1/2 -rotate-2 bg-primary/15 shadow-sm ring-1 ring-primary/10 backdrop-blur-sm" />
         </div>
 
-        <div className="rounded-2xl bg-card p-2.5 pb-0 shadow-lg ring-1 ring-border rotate-[0.6deg]">
+        <div className="rotate-[0.6deg] rounded-2xl bg-card p-2.5 pb-0 shadow-lg ring-1 ring-border">
           <div className="relative aspect-4/5 overflow-hidden rounded-xl bg-muted">
             <ImageDropzone
               handleAddToQueue={handleAddToQueue}

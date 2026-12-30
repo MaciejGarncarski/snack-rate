@@ -28,7 +28,7 @@ export function GlowingImgBorder({ imgSrc, children, borderSize }: Props) {
         ref={ref}
         className={cn(
           SIZE_CLASSES[borderSize ?? "md"],
-          "relative group overflow-hidden rounded-3xl w-full h-full",
+          "group relative h-full w-full overflow-hidden rounded-3xl",
         )}
       >
         <GlowingImgBorder imgSrc={imgSrc} borderSize={borderSize} />
@@ -42,7 +42,7 @@ export function GlowingImgBorder({ imgSrc, children, borderSize }: Props) {
       <div ref={ref} />
       {inView && (
         <img
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 pointer-events-none select-none -translate-y-1/2 scale-200 inset-0 h-full w-full object-cover blur-[6px] saturate-150 opacity-5 transition-opacity duration-500 ease-out group-focus:animate-border-glow contrast-500 group-focus:running dark:opacity-10 dark:group-focus:opacity-25 dark:group-hover:opacity-25 group-focus:opacity-15 group-hover:animate-border-glow animate-border-glow paused group-hover:opacity-15 group-hover:running -z-10"
+          className="pointer-events-none absolute inset-0 top-1/2 left-1/2 -z-10 h-full w-full -translate-x-1/2 -translate-y-1/2 scale-200 animate-border-glow object-cover opacity-5 blur-[6px] contrast-500 saturate-150 transition-opacity duration-500 ease-out select-none paused group-hover:animate-border-glow group-hover:opacity-15 group-hover:running group-focus:animate-border-glow group-focus:opacity-15 group-focus:running dark:opacity-10 dark:group-hover:opacity-25 dark:group-focus:opacity-25"
           src={imgSrc}
           alt=""
           aria-hidden="true"

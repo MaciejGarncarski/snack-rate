@@ -71,7 +71,7 @@ export function SnackImageLightbox({
     <DialogOverlay
       isOpen={open}
       onOpenChange={onOpenChange}
-      className="bg-black/90 supports-backdrop-filter:backdrop-blur-lg z-999"
+      className="z-999 bg-black/90 supports-backdrop-filter:backdrop-blur-lg"
     >
       <ModalPrimitive
         data-slot="snack-image-lightbox"
@@ -87,7 +87,7 @@ export function SnackImageLightbox({
             size="icon"
             onPress={() => onOpenChange(false)}
             aria-label="Zamknij podgląd"
-            className="size-11 md:size-15 md:right-8 md:top-8 absolute right-4 top-4 z-10 rounded-3xl ml-auto bg-primary/80 backdrop-blur-md text-white hover:bg-white/20"
+            className="absolute top-4 right-4 z-10 ml-auto size-11 rounded-3xl bg-primary/80 text-white backdrop-blur-md hover:bg-white/20 md:top-8 md:right-8 md:size-15"
           >
             <XIcon className="size-5 md:size-6" />
           </Button>
@@ -108,7 +108,7 @@ export function SnackImageLightbox({
                 >
                   {({ zoomIn, zoomOut }) => (
                     <div className="flex h-full w-full flex-col items-center justify-center ">
-                      <div className="flex min-h-0 w-full flex-1 items-center justify-center rounded-4xl overflow-hidden">
+                      <div className="flex min-h-0 w-full flex-1 items-center justify-center overflow-hidden rounded-4xl">
                         <TransformComponent
                           wrapperStyle={{ width: "100%", height: "100%" }}
                           contentStyle={{
@@ -130,7 +130,7 @@ export function SnackImageLightbox({
                             draggable={false}
                             loading="eager"
                             decoding="async"
-                            className="bg-neutral-800 max-h-[62dvh] w-auto max-w-full cursor-zoom-in rounded-4xl object-contain border border-white/5 shadow-2xl select-none sm:max-h-[68dvh]"
+                            className="max-h-[62dvh] w-auto max-w-full cursor-zoom-in rounded-4xl border border-white/5 bg-neutral-800 object-contain shadow-2xl select-none sm:max-h-[68dvh]"
                           />
                         </TransformComponent>
                       </div>

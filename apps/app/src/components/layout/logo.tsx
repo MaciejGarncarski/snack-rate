@@ -9,7 +9,7 @@ export function Logo() {
       skeleton={true}
       height={100}
       containerClassName="size-9"
-      className="w-full h-full object-contain"
+      className="h-full w-full object-contain"
     />
   );
 }

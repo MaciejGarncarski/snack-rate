@@ -81,7 +81,7 @@ export function SnackImagesCard({ snack }: { snack: AdminSnackDetail }) {
         </CardHeader>
         <CardContent>
           {defaultImages.length === 0 ? (
-            <p className="text-muted-foreground text-sm">Brak grafik.</p>
+            <p className="text-sm text-muted-foreground">Brak grafik.</p>
           ) : (
             <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
               {defaultImages.map((img, index) => (
@@ -93,7 +93,7 @@ export function SnackImagesCard({ snack }: { snack: AdminSnackDetail }) {
                     className="h-full w-full object-cover"
                   />
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-muted-foreground text-xs">Pozycja {index + 1}</span>
+                    <span className="text-xs text-muted-foreground">Pozycja {index + 1}</span>
                     <div className="flex gap-1">
                       <Button
                         variant="outline"

@@ -129,10 +129,10 @@ export function BarcodeScannerDialog({ open, onOpenChange, onScan }: BarcodeScan
         <div className="relative aspect-4/3 w-full overflow-hidden rounded-xl bg-muted">
           <div
             id={SCANNER_ID}
-            className="size-full [&_video]:h-full! [&_video]:w-full! [&_video]:object-cover [&_video]:rounded-xl"
+            className="size-full [&_video]:h-full! [&_video]:w-full! [&_video]:rounded-xl [&_video]:object-cover"
           />
           {!cameraReady && (
-            <CameraOffIcon className="absolute left-1/2 top-1/2 z-10 h-12 w-12 -translate-x-1/2 -translate-y-1/2 text-muted-foreground" />
+            <CameraOffIcon className="absolute top-1/2 left-1/2 z-10 h-12 w-12 -translate-x-1/2 -translate-y-1/2 text-muted-foreground" />
           )}
         </div>
         {error && (

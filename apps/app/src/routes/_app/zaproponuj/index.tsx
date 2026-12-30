@@ -21,7 +21,7 @@ function RouteComponent() {
           <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
             Zaproponuj nowy produkt
           </h2>
-          <p className="mt-3 max-w-lg text-pretty leading-relaxed text-muted-foreground">
+          <p className="mt-3 max-w-lg leading-relaxed text-pretty text-muted-foreground">
             Masz coś wartego polecenia? Wypełnij trzy krótkie kroki, a my zajmiemy się resztą.
           </p>
         </div>

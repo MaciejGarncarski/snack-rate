@@ -90,7 +90,7 @@ export function AddReplyForm({
         />
 
         <form onSubmit={onSubmit}>
-          <div className="flex flex-col md:flex-row gap-2 md:gap-10">
+          <div className="flex flex-col gap-2 md:flex-row md:gap-10">
             <Textarea
               placeholder="Napisz odpowiedź..."
               value={value}

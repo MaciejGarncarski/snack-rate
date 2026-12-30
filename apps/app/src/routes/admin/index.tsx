@@ -71,7 +71,7 @@ function RouteComponent() {
       <div>
         <div className="flex items-center gap-2">
           <Spinner />
-          <p className="text-muted-foreground text-sm">Ładowanie postów...</p>
+          <p className="text-sm text-muted-foreground">Ładowanie postów...</p>
         </div>
         <div className="mt-4 flex flex-col gap-3" aria-hidden="true">
           {[0, 1, 2].map((index) => (
@@ -114,7 +114,7 @@ function RouteComponent() {
 
   return (
     <div>
-      <p className="text-muted-foreground text-sm">
+      <p className="text-sm text-muted-foreground">
         Lista postów (komentarzy) — {comments.length} pozycji
       </p>
       <Separator className="mt-4" />
@@ -153,11 +153,11 @@ function RouteComponent() {
                       </div>
                       <a
                         href={`/produkt/${comment.snackSlug}`}
-                        className="text-muted-foreground text-xs hover:underline"
+                        className="text-xs text-muted-foreground hover:underline"
                       >
                         {comment.snackName} — /produkt/{comment.snackSlug}
                       </a>
-                      <span className="text-muted-foreground text-xs">
+                      <span className="text-xs text-muted-foreground">
                         {new Date(comment.createdAt).toLocaleString("pl-PL")}
                       </span>
                     </div>
@@ -172,7 +172,7 @@ function RouteComponent() {
                   </Button>
                 </div>
                 {comment.body ? (
-                  <p className="whitespace-pre-wrap text-sm">{comment.body}</p>
+                  <p className="text-sm whitespace-pre-wrap">{comment.body}</p>
                 ) : null}
               </CardContent>
             </Card>

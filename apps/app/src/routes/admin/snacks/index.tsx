@@ -69,7 +69,7 @@ function RouteComponent() {
       <div>
         <div className="flex items-center gap-2">
           <Spinner />
-          <p className="text-muted-foreground text-sm">Ładowanie produktów...</p>
+          <p className="text-sm text-muted-foreground">Ładowanie produktów...</p>
         </div>
         <div className="mt-4 flex flex-col gap-3" aria-hidden="true">
           {[0, 1].map((index) => (
@@ -113,7 +113,7 @@ function RouteComponent() {
 
   return (
     <div>
-      <p className="text-muted-foreground text-sm">
+      <p className="text-sm text-muted-foreground">
         Produkty oczekujące na akceptację — {snacks.length} pozycji
       </p>
       <Separator className="mt-4" />
@@ -158,16 +158,16 @@ function RouteComponent() {
                         <Badge variant="secondary">{snack.typeName}</Badge>
                       </div>
                       {snack.barcode ? (
-                        <span className="text-muted-foreground text-xs">Kod: {snack.barcode}</span>
+                        <span className="text-xs text-muted-foreground">Kod: {snack.barcode}</span>
                       ) : null}
-                      <span className="text-muted-foreground text-xs">
+                      <span className="text-xs text-muted-foreground">
                         {snack.authorName ?? "Gość"} —{" "}
                         {new Date(snack.createdAt).toLocaleString("pl-PL")}
                       </span>
                     </div>
                   </div>
                   {snack.description ? (
-                    <p className="whitespace-pre-wrap text-sm">{snack.description}</p>
+                    <p className="text-sm whitespace-pre-wrap">{snack.description}</p>
                   ) : null}
                   <div className="flex gap-2">
                     <Link

@@ -12,12 +12,12 @@ import { NavbarSearchBox } from "#/features/catalogue/search-snacks/components/s
 
 export function Navbar() {
   return (
-    <nav className="sticky top-0 z-20 grid md:grid-cols-3 grid-cols-[minmax(3rem,auto)_1fr_minmax(3rem,auto)] w-full items-center border-b px-4 py-3 md:px-12">
-      <div className="absolute left-0 top-0 w-full h-full bg-sidebar/90 -z-10 backdrop-blur-lg" />
+    <nav className="sticky top-0 z-20 grid w-full grid-cols-[minmax(3rem,auto)_1fr_minmax(3rem,auto)] items-center border-b px-4 py-3 md:grid-cols-3 md:px-12">
+      <div className="absolute top-0 left-0 -z-10 h-full w-full bg-sidebar/90 backdrop-blur-lg" />
 
-      <Link to="/" className="w-fit relative flex items-center gap-2">
+      <Link to="/" className="relative flex w-fit items-center gap-2">
         <Logo />
-        <h1 className="hidden md:block font-bold">Snack Rate</h1>
+        <h1 className="hidden font-bold md:block">Snack Rate</h1>
       </Link>
 
       <div className="justify-self-center">
@@ -26,13 +26,13 @@ export function Navbar() {
 
       <ClientOnly
         fallback={
-          <div className="flex items-center gap-2 md:gap-4 ml-auto">
-            <Skeleton className="w-10 md:w-64 h-9" />
+          <div className="ml-auto flex items-center gap-2 md:gap-4">
+            <Skeleton className="h-9 w-10 md:w-64" />
           </div>
         }
       >
-        <div className="flex items-center gap-2 md:gap-4 ml-auto">
-          <div className="hidden md:flex items-center gap-4 md:gap-6">
+        <div className="ml-auto flex items-center gap-2 md:gap-4">
+          <div className="hidden items-center gap-4 md:flex md:gap-6">
             <ModeToggle />
             <Link
               to="/zaproponuj"

@@ -20,7 +20,7 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"div">) 
 
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
-      <div className="flex justify-between items-center">
+      <div className="flex items-center justify-between">
         <Button
           onClick={() => {
             if (canGoBack) {
@@ -57,7 +57,7 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"div">) 
               src="/logo.png"
               blurBackground
               alt=""
-              className="w-full h-full object-cover rounded-2xl"
+              className="h-full w-full rounded-2xl object-cover"
               containerClassName="absolute inset-0 h-full w-full p-4"
             />
           </div>

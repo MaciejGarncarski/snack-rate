@@ -47,7 +47,7 @@ function RouteComponent() {
       <div>
         <div className="flex items-center gap-2">
           <Spinner />
-          <p className="text-muted-foreground text-sm">Ładowanie produktu...</p>
+          <p className="text-sm text-muted-foreground">Ładowanie produktu...</p>
         </div>
         <div className="mt-4 flex flex-col gap-3" aria-hidden="true">
           <Skeleton className="h-8 w-64" />
@@ -78,7 +78,7 @@ function RouteComponent() {
     <div className="flex flex-col gap-4">
       <Link
         to="/admin/snacks"
-        className="text-muted-foreground flex w-fit items-center gap-1 text-sm hover:underline"
+        className="flex w-fit items-center gap-1 text-sm text-muted-foreground hover:underline"
       >
         <ArrowLeft className="size-4" />
         Wróć do kolejki
@@ -119,9 +119,9 @@ function RouteComponent() {
             </div>
           </dl>
           {snack.description ? (
-            <p className="mt-3 whitespace-pre-wrap text-sm">{snack.description}</p>
+            <p className="mt-3 text-sm whitespace-pre-wrap">{snack.description}</p>
           ) : (
-            <p className="text-muted-foreground mt-3 text-sm">Brak opisu.</p>
+            <p className="mt-3 text-sm text-muted-foreground">Brak opisu.</p>
           )}
         </CardContent>
       </Card>

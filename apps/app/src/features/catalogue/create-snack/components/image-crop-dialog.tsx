@@ -68,7 +68,7 @@ export function ImageCropDialog({
         <DialogDescription>Przycinaj obraz do wybranego obszaru.</DialogDescription>
       </DialogHeader>
       <div className="flex flex-col items-center gap-4">
-        <div className="relative aspect-4/5 w-full shadow bg-gradient-transparency">
+        <div className="bg-gradient-transparency relative aspect-4/5 w-full shadow">
           <Cropper
             key={imageSrc}
             image={imageSrc}
@@ -88,7 +88,7 @@ export function ImageCropDialog({
         </div>
 
         <Field>
-          <div className="flex items-center gap-6 py-4 h-auto">
+          <div className="flex h-auto items-center gap-6 py-4">
             <Label id="zoom-label" htmlFor="zoom" className="shrink-0">
               Przybliżenie
             </Label>
@@ -104,7 +104,7 @@ export function ImageCropDialog({
               minValue={MIN_ZOOM}
               maxValue={MAX_ZOOM}
               step={0.1}
-              className="flex flex-col h-2 grow-0"
+              className="flex h-2 grow-0 flex-col"
             />
           </div>
         </Field>

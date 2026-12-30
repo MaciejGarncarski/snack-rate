@@ -114,7 +114,7 @@ export function SnacksList({
         </motion.div>
       )}
       {hasNextPage && (
-        <div className="h-4 mt-40 w-full">
+        <div className="mt-40 h-4 w-full">
           {!isFetching && <div ref={ref} className="h-4 w-full"></div>}
         </div>
       )}

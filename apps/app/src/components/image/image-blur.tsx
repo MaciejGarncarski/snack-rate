@@ -6,7 +6,7 @@ export function ImageBlur({ src }: { src: string }) {
       src={src}
       alt=""
       aria-hidden="true"
-      className="absolute inset-0 h-full w-full scale-125 object-cover blur-3xl opacity-30 contrast-300"
+      className="absolute inset-0 h-full w-full scale-125 object-cover opacity-30 blur-3xl contrast-300"
     />
   );
 }

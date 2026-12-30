@@ -102,7 +102,7 @@ export function CategoryFilter({ activeSlug }: Props) {
   }
 
   return (
-    <div className="no-scrollbar -mx-1 flex gap-2.5 overflow-x-auto px-1 py-1">
+    <div className="-mx-1 no-scrollbar flex gap-2.5 overflow-x-auto px-1 py-1">
       {allTypes.map((type) => {
         const isActive = (activeSlug ?? "") === type.slug;
         const Icon = getTypeIcon(type.slug);
@@ -137,14 +137,5 @@ export function CategoryFilter({ activeSlug }: Props) {
 }
 
 export function CategoryFilterSkeleton() {
-  return (
-    <>
-      <div className="hidden md:flex gap-2.5 overflow-hidden px-1 py-1">
-        {["w-28", "w-24", "w-30", "w-26", "w-22", "w-24"].map((width, i) => (
-          <Skeleton key={i} className={cn("h-8 shrink-0 rounded-full", width)} />
-        ))}
-      </div>
-      <Skeleton className="h-8 w-32 rounded-3xl block md:hidden" />
-    </>
-  );
+  return <Skeleton className="h-8 w-72 rounded-full" />;
 }

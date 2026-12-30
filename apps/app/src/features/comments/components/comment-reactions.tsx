@@ -81,7 +81,7 @@ export function CommentReactions({ comment, snackItemId }: Props) {
   };
 
   return (
-    <div className="flex flex-wrap gap-1.5 items-center">
+    <div className="flex flex-wrap items-center gap-1.5">
       <PopoverTrigger isOpen={isOpen} onOpenChange={setIsOpen}>
         <Button
           size="sm"
@@ -101,7 +101,7 @@ export function CommentReactions({ comment, snackItemId }: Props) {
         <Popover
           placement="top"
           offset={8}
-          className={cn("w-auto p-1.5 rounded-2xl flex-row gap-1")}
+          className={cn("w-auto flex-row gap-1 rounded-2xl p-1.5")}
         >
           <div
             role="menu"
@@ -125,9 +125,9 @@ export function CommentReactions({ comment, snackItemId }: Props) {
                     disabled={react.isPending}
                     onClick={() => handleSelectReaction(type)}
                     className={cn(
-                      "relative flex size-10 items-center justify-center rounded-xl border border-transparent bg-muted/50 transition-all group hover:scale-110 active:scale-95 disabled:opacity-50",
+                      "group relative flex size-10 items-center justify-center rounded-xl border border-transparent bg-muted/50 transition-all hover:scale-110 active:scale-95 disabled:opacity-50",
                       isSelected
-                        ? cn(REACTION_ACTIVE_BG[type], "ring-1 scale-105")
+                        ? cn(REACTION_ACTIVE_BG[type], "scale-105 ring-1")
                         : "hover:bg-accent",
                     )}
                   >
@@ -135,10 +135,10 @@ export function CommentReactions({ comment, snackItemId }: Props) {
                       blurBackground
                       src={iconImg}
                       alt={label}
-                      className="group-hover:scale-110 transition-transform size-8"
+                      className="size-8 transition-transform group-hover:scale-110"
                     />
                     {count > 0 ? (
-                      <span className="absolute -bottom-1 -right-1 rounded-full bg-foreground px-1 py-0 text-[10px] leading-none font-semibold text-background tabular-nums">
+                      <span className="absolute -right-1 -bottom-1 rounded-full bg-foreground px-1 py-0 text-[10px] leading-none font-semibold text-background tabular-nums">
                         {count}
                       </span>
                     ) : null}

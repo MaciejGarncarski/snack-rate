@@ -49,12 +49,12 @@ export function SnackRatingPicker({ currentRating, onRate, disabled }: SnackRati
   const label = currentRating !== null ? RATING_LABELS[currentRating] : "Wybierz ocenę";
 
   return (
-    <Field className="bg-input/50 rounded-2xl min-w-0 px-4 py-5">
-      <div className="flex w-full flex-col min-w-0 gap-4">
+    <Field className="min-w-0 rounded-2xl bg-input/50 px-4 py-5">
+      <div className="flex w-full min-w-0 flex-col gap-4">
         <div className="flex flex-col gap-1">
           <p
             className={cn(
-              "text-xl font-semibold leading-none tabular-nums transition-colors",
+              "text-xl leading-none font-semibold tabular-nums transition-colors",
               readoutColor,
             )}
           >
@@ -64,7 +64,7 @@ export function SnackRatingPicker({ currentRating, onRate, disabled }: SnackRati
           <p className="min-h-4 text-sm text-muted-foreground">{label}</p>
         </div>
 
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-10 min-w-0">
+        <div className="grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-10">
           {Array.from({ length: MAX_VALUE }, (_, index) => {
             const value = index + MIN_VALUE;
             const isSelected = currentRating === value;
@@ -78,10 +78,10 @@ export function SnackRatingPicker({ currentRating, onRate, disabled }: SnackRati
                 disabled={disabled}
                 onClick={() => onRate(value)}
                 className={cn(
-                  "flex h-9 items-center justify-center rounded-xl ring text-sm font-semibold tabular-nums transition-all outline-none focus-visible:ring-3 focus-visible:ring-ring/30 disabled:pointer-events-none disabled:opacity-50",
+                  "flex h-9 items-center justify-center rounded-xl text-sm font-semibold tabular-nums ring transition-all outline-none focus-visible:ring-3 focus-visible:ring-ring/30 disabled:pointer-events-none disabled:opacity-50",
                   isSelected
                     ? TIER_CLASSES.chip[valueTier]
-                    : "ring-input bg-card text-muted-foreground hover:ring-ring hover:text-foreground",
+                    : "bg-card text-muted-foreground ring-input hover:text-foreground hover:ring-ring",
                 )}
               >
                 {value}

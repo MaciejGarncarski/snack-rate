@@ -1,8 +1,8 @@
-ARG PNPM_VERSION=12.30.1
+ARG PNPM_VERSION=12.31.0
 
 FROM ghcr.io/pnpm/pnpm:${PNPM_VERSION} AS pnpm
 
-FROM node:26.13.0-slim AS base
+FROM node:26.15.1-slim AS base
 ENV CI=true
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
@@ -27,7 +27,7 @@ COPY tools/email-templates ./tools/email-templates
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile --filter @snack-rate/queue-worker...
 RUN pnpm deploy --filter @snack-rate/queue-worker --prod /app/deploy
 
-FROM node:26.13.0-slim
+FROM node:26.15.1-slim
 WORKDIR /app
 COPY --from=install /app/deploy .
 ENV PATH="/app/node_modules/.bin:$PATH"

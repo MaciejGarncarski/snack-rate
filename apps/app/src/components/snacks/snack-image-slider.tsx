@@ -127,7 +127,7 @@ export default function SnackImageSlider({ images, thumbnailUrls }: Props) {
       <div className="p-2">
         <AspectRatio
           ratio={4 / 5}
-          className="w-full overflow-hidden rounded-3xl border bg-muted border-border/70 shadow-md"
+          className="w-full overflow-hidden rounded-3xl border border-border/70 bg-muted shadow-md"
         >
           {images.length > 0 ? (
             <button
@@ -158,7 +158,7 @@ export default function SnackImageSlider({ images, thumbnailUrls }: Props) {
                   />
                 </motion.div>
               </AnimatePresence>
-              <span className="absolute z-20 right-3 bottom-3 flex items-center gap-1.5 rounded-full text-white bg-black/45 px-2.5 py-1.5 text-xs font-medium opacity-0 backdrop-blur-lg transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+              <span className="absolute right-3 bottom-3 z-20 flex items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1.5 text-xs font-medium text-white opacity-0 backdrop-blur-lg transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                 <ExpandIcon className="size-3.5" />
                 Pełny ekran
               </span>
@@ -180,10 +180,10 @@ export default function SnackImageSlider({ images, thumbnailUrls }: Props) {
               aria-label={`Pokaż slajd ${i + 1}`}
               aria-current={i === index}
               className={cn(
-                "min-h-none shadow relative w-full h-full overflow-hidden rounded-lg md:rounded-xl ring-2 p-0 transition-[box-shadow,opacity] outline-none",
+                "min-h-none relative h-full w-full overflow-hidden rounded-lg p-0 shadow ring-2 transition-[box-shadow,opacity] outline-none md:rounded-xl",
                 i === index
                   ? "ring-primary"
-                  : "ring-transparent opacity-80 hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-ring focus-visible:ring-offset-2",
+                  : "opacity-80 ring-transparent hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-ring focus-visible:ring-offset-2",
               )}
             >
               <Image
@@ -201,9 +201,9 @@ export default function SnackImageSlider({ images, thumbnailUrls }: Props) {
             Array.from({ length: emptySpaces }).map((_, i) => (
               <div
                 key={i}
-                className="aspect-4/5 shadow flex-col w-full rounded-lg md:rounded-xl text-card-foreground flex items-center justify-center border text-xs gap-2 border-border/70 bg-muted"
+                className="flex aspect-4/5 w-full flex-col items-center justify-center gap-2 rounded-lg border border-border/70 bg-muted text-xs text-card-foreground shadow md:rounded-xl"
               >
-                <ImageOffIcon className="opacity-30 size-6" />
+                <ImageOffIcon className="size-6 opacity-30" />
                 <span className="sr-only">Brak podglądu</span>
               </div>
             ))}

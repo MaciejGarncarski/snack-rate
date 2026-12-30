@@ -40,7 +40,7 @@ export function MainImageToolbar({ handleRecrop, handleDelete }: Props) {
             size="icon-sm"
             variant="outline"
             aria-label="Usuń zdjęcie"
-            className="size-8 rounded-full border-zinc-200 bg-white text-zinc-500 shadow-sm hover:bg-red-50 hover:text-red-600 hover:border-red-200 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:bg-red-950/40 dark:hover:text-red-400"
+            className="size-8 rounded-full border-zinc-200 bg-white text-zinc-500 shadow-sm hover:border-red-200 hover:bg-red-50 hover:text-red-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:bg-red-950/40 dark:hover:text-red-400"
           >
             <TrashIcon className="size-3.5" />
           </Button>

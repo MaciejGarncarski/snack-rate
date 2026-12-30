@@ -37,12 +37,12 @@ export function UserComment() {
   if (!userRating) {
     return (
       <Item variant="muted">
-        <ItemContent className="flex flex-row items-center gap-4 min-h-14">
+        <ItemContent className="flex min-h-14 flex-row items-center gap-4">
           <Button type="button" variant="default" size="sm" onClick={() => setIsFormOpen(true)}>
-            <div className="relative w-8 h-4">
-              <ThumbsDownIcon className="absolute -left-1 top-0.5 size-3" />
-              <div className="h-4 w-px rotate-25 bg-primary-foreground absolute left-3 top-0" />
-              <ThumbsUpIcon className="absolute left-4 top-0.5 size-3" />
+            <div className="relative h-4 w-8">
+              <ThumbsDownIcon className="absolute top-0.5 -left-1 size-3" />
+              <div className="absolute top-0 left-3 h-4 w-px rotate-25 bg-primary-foreground" />
+              <ThumbsUpIcon className="absolute top-0.5 left-4 size-3" />
             </div>
             Oceń produkt
           </Button>

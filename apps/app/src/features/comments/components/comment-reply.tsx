@@ -37,13 +37,13 @@ export function CommentReply({ reply, snackItemId, parentCommentId }: Props) {
   }
 
   return (
-    <Item variant="muted" className="ml-4 min-w-0 w-auto py-2">
+    <Item variant="muted" className="ml-4 w-auto min-w-0 py-2">
       <ItemHeader>
         <ItemTitle>
           <span>{reply.authorName}</span>
-          {reply.isUserAuthor && <span className="text-muted-foreground text-xs">(Ty)</span>}
+          {reply.isUserAuthor && <span className="text-xs text-muted-foreground">(Ty)</span>}
           <span className="text-muted-foreground"> - {instant.toLocaleString("pl-PL")}</span>
-          {reply.isEdited && <span className="text-muted-foreground text-xs">(edytowana)</span>}
+          {reply.isEdited && <span className="text-xs text-muted-foreground">(edytowana)</span>}
         </ItemTitle>
 
         {reply.isUserAuthor && (
@@ -61,7 +61,7 @@ export function CommentReply({ reply, snackItemId, parentCommentId }: Props) {
       </ItemHeader>
       <ItemContent>
         <div className="flex flex-col gap-4">
-          <p className="text-muted-foreground wrap-break-word">
+          <p className="wrap-break-word text-muted-foreground">
             {reply.body ?? "Brak treści komentarza."}
           </p>
         </div>

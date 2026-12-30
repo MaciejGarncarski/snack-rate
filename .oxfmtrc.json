@@ -26,7 +26,7 @@
     ]
   },
   "sortTailwindcss": {
-    "stylesheet": "./src/styles.css",
+    "stylesheet": "./apps/app/src/styles/app.css",
     "functions": ["clsx", "cn"],
     "preserveWhitespace": true
   }

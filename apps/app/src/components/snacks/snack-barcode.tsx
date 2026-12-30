@@ -71,11 +71,11 @@ function BarcodeContent({ barcode, size, variant }: Props) {
   return (
     <div className={barcodeContainerVariants({ variant, size })}>
       {barcode ? (
-        <svg ref={svgRef} className="rounded-md shadow w-fit" />
+        <svg ref={svgRef} className="w-fit rounded-md shadow" />
       ) : (
         <div
           className={cn(
-            "flex h-full gap-2 w-full items-center text-center justify-center rounded-md p-2 text-muted-foreground",
+            "flex h-full w-full items-center justify-center gap-2 rounded-md p-2 text-center text-muted-foreground",
             {
               "h-19 w-37.5 text-sm": size === "sm",
               "h-30 w-51": size === "md",
@@ -97,7 +97,7 @@ function SnackBarcodeSkeleton({ size = "md", variant = "default" }: Omit<Props, 
     <div className={barcodeContainerVariants({ variant, size })}>
       <div
         className={cn(
-          "flex h-full gap-2 w-full items-center text-center justify-center rounded-2xl p-2 text-muted-foreground",
+          "flex h-full w-full items-center justify-center gap-2 rounded-2xl p-2 text-center text-muted-foreground",
           {
             "h-18.5 w-37.5 text-sm": size === "sm",
             "h-30 w-51": size === "md",
@@ -106,7 +106,7 @@ function SnackBarcodeSkeleton({ size = "md", variant = "default" }: Omit<Props, 
           },
         )}
       >
-        <Loader2Icon className="size-4 text-muted-foreground animate-spin animation-duration-[2s]" />
+        <Loader2Icon className="size-4 animate-spin text-muted-foreground animation-duration-[2s]" />
       </div>
     </div>
   );
