@@ -33,6 +33,9 @@ services:
       - .env.development
     environment:
       GF_SERVER_ROOT_URL: http://localhost:3001/
+      # Dev must never email: alert states stay visible in the local
+      # Grafana UI, but starting infra without the app is routine.
+      GF_SMTP_ENABLED: "false"
     ports:
       - "3001:3000"
   tempo:

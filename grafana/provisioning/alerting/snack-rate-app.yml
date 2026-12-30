@@ -24,8 +24,11 @@ groups:
               # Alloy scrapes TWO targets for this job (app:9464 and
               # host.docker.internal:9464); exactly one is down per
               # environment by design. Aggregate so we only fire when NO
-              # target is up. `or on() vector(0)` covers fully-absent series.
-              expr: sum(up{job="snack_rate_app"}) or on() vector(0)
+              # target is up. No `or on() vector(0)`: an absent series
+              # (e.g. Prometheus/Alloy restart gap) is NoData -> OK below,
+              # not an outage. A down target still reports up=0, so a real
+              # outage keeps the series present with sum == 0.
+              expr: sum(up{job="snack_rate_app"})
               intervalMs: 1000
               maxDataPoints: 43200
               refId: A
