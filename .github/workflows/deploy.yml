@@ -20,19 +20,29 @@ jobs:
   deploy:
     name: Deploy (development -> prod)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    permissions: {}
     if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     steps:
       - name: Resolve SHA to deploy
         id: sha
         shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_SHA: ${{ github.event.inputs.sha }}
+          DEFAULT_SHA: ${{ github.sha }}
+          WORKFLOW_RUN_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            SHA="${{ github.event.inputs.sha }}"
-            if [ -z "$SHA" ]; then
-              SHA="${{ github.sha }}"
-            fi
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            SHA="${INPUT_SHA:-$DEFAULT_SHA}"
           else
-            SHA="${{ github.event.workflow_run.head_sha }}"
+            SHA="$WORKFLOW_RUN_SHA"
+          fi
+          if [[ ! "$SHA" =~ ^[0-9a-f]{7,40}$ ]]; then
+            echo "Invalid commit SHA: $SHA" >&2
+            exit 1
           fi
           echo "==> Deploy source SHA: $SHA"
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"
@@ -47,33 +57,38 @@ jobs:
           ping: ${{ secrets.DEPLOY_HOST }}
 
       - name: Add server to known_hosts
+        shell: bash
+        env:
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
         run: |
+          set -euo pipefail
           mkdir -p ~/.ssh
-          ssh-keyscan -H "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
 
       - name: Add SSH key
         shell: bash
         env:
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
         run: |
+          set -euo pipefail
           mkdir -p ~/.ssh
           printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          ssh-keygen -y -f ~/.ssh/deploy_key
 
-      - name: Run script
+      - name: Deploy over SSH
+        shell: bash
+        env:
+          SHA: ${{ steps.sha.outputs.sha }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_REPO_DIR: ${{ vars.DEPLOY_REPO_DIR }}
         run: |
-          SHA="${{ steps.sha.outputs.sha }}"
+          set -euo pipefail
           IMAGE_TAG="sha-${SHA:0:7}"
-          echo "==> Pulling git repo (for compose file and deploy script)"
+          echo "==> Pulling git repo and deploying image tag: $IMAGE_TAG (from SHA: $SHA)"
           ssh -i ~/.ssh/deploy_key \
             -o StrictHostKeyChecking=yes \
             -o UserKnownHostsFile=~/.ssh/known_hosts \
-            "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" \
-            "cd ${{ vars.DEPLOY_REPO_DIR }} && git pull"
-          echo "==> Deploying image tag: $IMAGE_TAG (from SHA: $SHA)"
-          ssh -i ~/.ssh/deploy_key \
-            -o StrictHostKeyChecking=yes \
-            -o UserKnownHostsFile=~/.ssh/known_hosts \
-            "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" \
-            "cd ${{ vars.DEPLOY_REPO_DIR }} && ./scripts/deploy.sh '$IMAGE_TAG'"
+            "$DEPLOY_USER@$DEPLOY_HOST" \
+            "set -euo pipefail && cd '$DEPLOY_REPO_DIR' && git pull --ff-only && ./scripts/deploy.sh '$IMAGE_TAG'"
