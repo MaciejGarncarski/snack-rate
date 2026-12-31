@@ -10,8 +10,8 @@ autoDedupe: true
 overrides:
   "@tanstack/query-core": 5.109.0
 catalog:
-  "@aws-sdk/client-s3": ^3.1198.0
-  "@aws-sdk/lib-storage": ^3.1198.0
+  "@aws-sdk/client-s3": ^3.1199.0
+  "@aws-sdk/lib-storage": ^3.1199.0
   dotenv: ^18.0.10
   drizzle-kit: "1.0.0-rc.6"
   drizzle-orm: "1.0.0-rc.6"
@@ -22,7 +22,7 @@ catalog:
   pg-boss: ^12.43.0
   node-vibrant: ^4.0.4
   pino: ^10.4.0
-  tsx: ^4.23.16
+  tsx: ^4.23.18
   typescript: 7.1.2
   zod: ^4.6.7
   sharp: ^0.35.6
@@ -60,3 +60,17 @@ minimumReleaseAgeExclude:
   - "@tanstack/start-plugin-core@1.173.2"
   - "@tanstack/start-server-core@1.170.0"
   - "@tanstack/start-storage-context@1.167.43"
+  - "@openapi-spec/downgrader@0.12.0"
+  - "@openapi-spec/router@0.12.0"
+  - "@openapi-spec/types@0.12.0"
+  - "@orpc/client@2.0.1"
+  - "@orpc/contract@2.0.1"
+  - "@orpc/json-schema@2.0.1"
+  - "@orpc/node@2.0.1"
+  - "@orpc/openapi@2.0.1"
+  - "@orpc/opentelemetry@2.0.1"
+  - "@orpc/ratelimit@2.0.1"
+  - "@orpc/server@2.0.1"
+  - "@orpc/shared@2.0.1"
+  - "@orpc/tanstack-query@2.0.1"
+  - "@orpc/zod@2.0.1"
