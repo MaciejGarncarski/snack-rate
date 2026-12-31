@@ -91,4 +91,4 @@ jobs:
             -o StrictHostKeyChecking=yes \
             -o UserKnownHostsFile=~/.ssh/known_hosts \
             "$DEPLOY_USER@$DEPLOY_HOST" \
-            "set -euo pipefail && cd '$DEPLOY_REPO_DIR' && git pull --ff-only && ./scripts/deploy.sh '$IMAGE_TAG'"
+            "set -euo pipefail && cd ${DEPLOY_REPO_DIR/#\~/\$HOME/} && git pull --ff-only && ./scripts/deploy.sh '$IMAGE_TAG'"
