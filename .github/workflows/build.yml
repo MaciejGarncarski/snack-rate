@@ -7,13 +7,35 @@ on:
       - development
     tags:
       - "v*.*.*"
+  pull_request:
 
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
 
 jobs:
+  unit:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/setup
+      - run: pnpm --filter @snack-rate/app test:unit
+
+  integration:
+    name: Integration tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/setup
+      - name: Pull Postgres image for Testcontainers
+        run: docker pull postgres:19-alpine
+      - run: pnpm --filter @snack-rate/app test:integration
+
   build:
+    name: Build & Push (${{ matrix.image_suffix || 'app' }})
+    needs: [unit, integration]
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
       contents: read
